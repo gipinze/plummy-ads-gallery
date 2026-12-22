@@ -592,18 +592,18 @@ window.PLUMMY = {
    "name": "Show reminder",
    "market": "cam schedule",
    "cat": "offers",
-   "status": "idea",
+   "status": "built",
    "pitch": "The performer's next scheduled live show in the visitor's own time, with \"Add to calendar\".",
    "points": [
     "Only real scheduled shows in the next 7 days",
     "A calendar file, never a browser notification prompt",
-    "Matched by the performer tag, as the performer card"
+    "Matched by the performer's exact name; the names never leave the page"
    ],
    "buyers": [
     "cam"
    ],
    "price": "CPC, CPA",
-   "scene": "performer"
+   "scene": "showreminder"
   },
   {
    "id": "display",

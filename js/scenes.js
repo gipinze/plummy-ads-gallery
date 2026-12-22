@@ -332,6 +332,18 @@
       else s += thumb(292, 320, 144, 54);
       return s;
     },
+    showreminder: function (c) {
+      var g = watch(c, { under: false }), s = g.s, ch = g.chips;
+      s += r(ch.x, ch.y, (c.m ? 34 : 44) - 6, 10, 'wf-chip-ad', 5);
+      var x = c.m ? 8 : 16, y = c.m ? 160 : 318, w = c.m ? 164 : 270, h = c.m ? 66 : 72, q = c.m ? 14 : 17, bw = (w - 22) / 2;
+      s += hl(x, y, w, h, 8) + r(x, y, w, h, 'wf-card', 8) + circ(x + 8 + q, y + 8 + q, q, 'wf-avatar');
+      s += t(x + 2 * q + 16, y + (c.m ? 16 : 18), 'Next live show', 'wf-muted', c.m ? 6 : 7) + t(x + 2 * q + 16, y + (c.m ? 27 : 31), 'Fri 25 Dec, 21:00', 'wf-ink', c.m ? 7.5 : 9.5, null, 600) + chip(x + w - 22, y + 6, 'Ad', 'wf-adchip', 6);
+      s += r(x + 8, y + h - 22, bw, 14, 'wf-cta', 7) + t(x + 8 + bw / 2, y + h - 12.5, 'Add to calendar', 'wf-cta-ink', c.m ? 6 : 7, 'middle', 600);
+      s += r(x + 14 + bw, y + h - 22, bw, 14, 'wf-chip', 7) + t(x + 14 + bw * 1.5, y + h - 12.5, 'See their page', 'wf-ink', c.m ? 6 : 7, 'middle', 600);
+      if (c.m) for (var k = 0; k < 2; k++) s += thumb(8 + k * 86, 240, 78, 44);
+      else s += thumb(302, 320, 134, 54);
+      return s;
+    },
     nearby: function (c) {
       var at = c.m ? 4 : 5;
       return grid(c, { tile: function (i, x, y, w, h) {
