@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ad gallery | Plummy Ads</title>
+  <meta name="description" content="Every Plummy Ads format on one page: player, grid, live and offer units for adult sites, with wireframes for desktop and phone.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/fredoka-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>try { var t = localStorage.getItem('plummy-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+  <a class="skip-link" href="#formats">Skip to the formats</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="https://plummyads.com/" aria-label="Plummy Ads home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 50" width="208" height="50" role="img" aria-label="Plummy Ads by Plummy Stack"><g transform="translate(2,4.65) scale(0.5588)"><path d="M34 14c16 0 28 12 28 28s-12 26-28 26S6 58 6 42 18 14 34 14z" fill="#9B2F8A"/><path d="M34 18c-4 10-4 34 0 48" stroke="#6A1E5E" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="34" rx="5" ry="8" fill="#FFD6E8" opacity="0.85"/><path d="M34 16c0-6 2-10 6-12" stroke="#7CC23A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M38 9c6-6 14-6 18-2-5 6-12 7-18 2z" fill="#9BDB4D"/></g><text x="50" y="28.07"><tspan class="logo__word" font-family="Fredoka, Arial Rounded MT Bold, Arial, sans-serif" font-size="30" font-weight="600" fill="#1A0F1E">plummy</tspan><tspan class="logo__accent" font-family="Fredoka, Arial Rounded MT Bold, Arial, sans-serif" font-size="30" font-weight="400" fill="#9B2F8A">ads</tspan></text><text x="50" y="44.66" font-family="Inter, Arial, sans-serif" font-size="11"><tspan class="logo__muted" font-weight="400" fill="#6B5468">by </tspan><tspan class="logo__word" font-weight="700" fill="#1A0F1E">Plummy Stack</tspan></text></svg>
+        <span class="logo__tag">Ad gallery</span>
+      </a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#formats">Formats</a>
+        <a href="#ideas">New ideas</a>
+        <a href="#rules">How units run</a>
+        <a href="#never">What we leave out</a>
+      </nav>
+      <div class="site-header__actions">
+        <button class="theme-toggle" type="button" id="theme" aria-label="Switch to dark theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="button button--plum button--small" href="https://plummyads.com/">Start a campaign</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">Ad gallery</p>
+          <h1 class="hero__title">Every sweet spot, <em>on one page.</em></h1>
+          <p class="hero__lead">All the formats Plummy Ads can run on adult sites: in the player, in the grid, live cam and offer units, display, and a few new ones. Each picture shows where the ad sits, on desktop and on a phone.</p>
+          <div class="hero__actions">
+            <a class="button button--plum" href="#formats">See the formats</a>
+            <a class="button button--outline" href="#ideas">New ideas</a>
+          </div>
+          <div class="hero__chips">
+            <span class="chip chip--blush">Labelled as ads</span>
+            <span class="chip chip--leaf">No pop-unders</span>
+            <span class="chip chip--peach">Desktop and phone</span>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__disc"></div><div class="hero__peach"></div>
+          <div class="hero__desk" id="hero-desk"></div>
+          <div class="hero__phone" id="hero-phone"></div>
+          <span class="chip chip--floating hero__tag hero__tag--a">● Live now: Cosplay</span>
+          <span class="chip chip--floating hero__tag hero__tag--b">Shown where it fits</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip" aria-label="The gallery in numbers">
+      <ul class="container strip__list" id="counts"></ul>
+    </section>
+
+    <section class="section" id="formats" aria-labelledby="formats-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">What you can run</p>
+          <h2 id="formats-title">Formats for adult sites</h2>
+          <p>Pick a place on the page or a status. Open a card for the desktop and phone pictures, who buys it and how it is priced. Pictures are wireframes.</p>
+        </div>
+        <div class="filters">
+          <div class="filters__row" role="group" aria-label="Place on the page"><span class="filters__label">Place</span><span id="f-cat" class="filters__row"></span></div>
+          <div class="filters__row" role="group" aria-label="Status"><span class="filters__label">Status</span><span id="f-status" class="filters__row"></span>
+            <label class="search"><span class="visually-hidden">Search formats</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="q" type="search" placeholder="Search: cam, trailer, VAST…" autocomplete="off">
+            </label>
+          </div>
+        </div>
+        <p class="results" id="results" aria-live="polite"></p>
+        <ul class="grid" id="grid"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="ideas" aria-labelledby="ideas-title" style="padding-top:0">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">From the adult-site analysis</p>
+          <h2 id="ideas-title">New ideas</h2>
+          <p>Places adult sites do not monetise yet, and honest versions of formats the market pays for.</p>
+        </div>
+        <ul class="grid" id="ideas-grid"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="rules" aria-labelledby="rules-title" style="background:var(--surface-200)">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Every unit, every site</p>
+          <h2 id="rules-title">How a unit runs on an adult site</h2>
+          <p>The same ad code serves mainstream and adult sites. The site's settings switch the adult rules on.</p>
+        </div>
+        <div class="rules">
+          <div class="tile"><div class="tile__num">1</div><h3>Own accounts</h3><p>Adult pages never call Google or mainstream ad accounts. Every unit fills from a partner offer or an adult network's tag; with neither, it stays empty.</p></div>
+          <div class="tile"><div class="tile__num">2</div><h3>Age check first</h3><p>No unit shows before the site's own age check is passed.</p></div>
+          <div class="tile"><div class="tile__num">3</div><h3>Labelled and capped</h3><p>Every unit says "Ad". Interstitials and notices are capped, and the close button is there from the first second.</p></div>
+          <div class="tile"><div class="tile__num">4</div><h3>Matched to the scene</h3><p>Ripeness scores the page and the video by category, niche and mood. No cookies, the person is never the target.</p></div>
+          <div class="tile"><div class="tile__num">5</div><h3>Light on the page</h3><p>One script for every place on the page, with caps across units, so a page never turns into a wall of ads.</p></div>
+          <div class="tile"><div class="tile__num">6</div><h3>Little data</h3><p>Our events record the site, not the page address the visitor was on.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-band" id="never" aria-labelledby="never-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Tempting, not tricky</p>
+          <h2 id="never-title">What we leave out</h2>
+          <p>Common on adult sites, never in Plummy Ads. They match the Plummy creative guidelines.</p>
+        </div>
+        <ul class="never" id="never-list"></ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Want a format on your site?</h2>
+            <p>Every unit is off until the publisher says yes. Tell us your site and your player, and we pick the first three together.</p>
+          </div>
+          <a class="button button--inverse" href="https://plummyads.com/">Talk to us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>Plummy Ads by Plummy Stack · Ad gallery</p>
+      <p>Wireframes only: no real sites, no real creatives. <a href="https://plummyads.com/">plummyads.com</a></p>
+    </div>
+  </footer>
+
+  <dialog class="detail" id="detail" aria-labelledby="d-title">
+    <div class="detail__inner">
+      <div class="detail__nav">
+        <button type="button" id="d-prev" aria-label="Previous format"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" id="d-next" aria-label="Next format"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <span id="d-pos"></span>
+      </div>
+      <button class="detail__close" type="button" id="d-close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <div class="detail__shots" id="d-shots"></div>
+      <div class="detail__body">
+        <div class="card__chips" id="d-chips" style="padding:0"></div>
+        <h2 class="detail__title" id="d-title"></h2>
+        <p class="card__market" id="d-market" style="padding:0;margin-top:-10px"></p>
+        <p class="detail__pitch" id="d-pitch"></p>
+        <ul class="detail__points" id="d-points"></ul>
+        <dl class="detail__facts" id="d-facts"></dl>
+        <p class="detail__rules">On adult sites: own ad accounts, the site's age check first, labelled "Ad", off until the publisher says yes.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
