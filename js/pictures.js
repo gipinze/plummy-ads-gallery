@@ -4,6 +4,7 @@ window.PLUMMY_PICTURES = {
   "livetile": "img/slots/livetile.jpg",
   "performer": "img/slots/performer.jpg",
   "photo": "img/slots/photo.jpg",
+  "player": "img/slots/player.jpg",
   "portrait": "img/slots/portrait.jpg",
   "shop": "img/slots/shop.jpg",
   "trailer": "img/slots/trailer.jpg"
