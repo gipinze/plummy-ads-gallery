@@ -232,7 +232,7 @@ window.PLUMMY = {
     "vod"
    ],
    "price": "CPM, CPL",
-   "scene": "preroll"
+   "scene": "audioads"
   },
   {
    "id": "thumbs",
@@ -387,7 +387,7 @@ window.PLUMMY = {
     "cam"
    ],
    "price": "Flat fee per category, CPC",
-   "scene": "category"
+   "scene": "sponsoredtag"
   },
   {
    "id": "threadad",
@@ -409,7 +409,7 @@ window.PLUMMY = {
     "toys"
    ],
    "price": "CPM, CPC",
-   "scene": "thumbs"
+   "scene": "threadad"
   },
   {
    "id": "photoviewer",
@@ -429,7 +429,7 @@ window.PLUMMY = {
     "vod"
    ],
    "price": "CPM",
-   "scene": "gallerybreak"
+   "scene": "photoviewer"
   },
   {
    "id": "pick",
@@ -585,7 +585,7 @@ window.PLUMMY = {
     "ai"
    ],
    "price": "CPA",
-   "scene": "pick"
+   "scene": "dealcard"
   },
   {
    "id": "showreminder",
@@ -956,7 +956,7 @@ window.PLUMMY = {
     "dating"
    ],
    "price": "Flat fee per study",
-   "scene": "notice"
+   "scene": "survey"
   },
   {
    "id": "shopscene",
@@ -1051,7 +1051,7 @@ window.PLUMMY = {
     "vod"
    ],
    "price": "CPA, CPC",
-   "scene": "carousel"
+   "scene": "compare"
   },
   {
    "id": "chapter",
