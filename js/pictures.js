@@ -3,5 +3,6 @@ window.PLUMMY_PICTURES = {
   "dating": "img/slots/dating.jpg",
   "livetile": "img/slots/livetile.jpg",
   "performer": "img/slots/performer.jpg",
-  "portrait": "img/slots/portrait.jpg"
+  "portrait": "img/slots/portrait.jpg",
+  "trailer": "img/slots/trailer.jpg"
 };

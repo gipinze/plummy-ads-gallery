@@ -23,7 +23,7 @@
     return '<defs>' +
       lin('page', [[0, '#1b0a1a'], [1, '#0e050e']]) +
       lin('scrim', [[0, '#1a0518', 0.88], [0.42, '#1a0518', 0.7], [0.72, '#1a0518', 0]], 'x1="0" y1="0" x2="1" y2="0"') +
-      lin('up2', [[0, '#1a0518', 0], [0.36, '#1a0518', 0.08], [0.56, '#1a0518', 0.72], [0.7, '#1a0518', 1]]) + lin('left', [[0, '#2a0b28'], [1, '#2a0b28', 0]], 'x1="0" y1="0" x2="1" y2="0"') + lin('up', [[0, '#1a0518', 0], [0.38, '#1a0518', 0.12], [0.68, '#1a0518', 0.82], [1, '#1a0518', 0.96]]) +
+      lin('up2', [[0, '#1a0518', 0], [0.36, '#1a0518', 0.08], [0.56, '#1a0518', 0.72], [0.7, '#1a0518', 1]]) + lin('up3', [[0, '#1a0518', 0], [0.5, '#1a0518', 0.05], [0.74, '#1a0518', 0.78], [1, '#1a0518', 0.96]]) + lin('left', [[0, '#2a0b28'], [1, '#2a0b28', 0]], 'x1="0" y1="0" x2="1" y2="0"') + lin('up', [[0, '#1a0518', 0], [0.38, '#1a0518', 0.12], [0.68, '#1a0518', 0.82], [1, '#1a0518', 0.96]]) +
       lin('cta', [[0, '#ff5c9d'], [1, '#ff8a7a']], 'x1="0" y1="0" x2="1" y2="0"') +
       lin('room', [[0, '#3a0f3c'], [0.6, '#1d0720'], [1, '#0f0410']]) +
       lin('gap', [[0, '#ffd9e8'], [0.5, '#ff6fa8'], [1, '#ff3d8b']]) +
@@ -125,7 +125,7 @@
   /* one picture box: the slot's file when there is one, else the drawn art */
   function pic(x, y, w, h, slot, art, rx) {
     var id = P + 'clip' + (uid++), R = w / h, sq = /^(mirror|moon|oil)$/.test(art) || (art === 'headphones' && R > 0.7 && R < 1.4), tall = R < 0.8 && /^(curtain|headphones)$/.test(art);
-    var W = sq ? 100 : tall ? 90 : 160, H = sq ? 100 : tall ? 160 : 90, vb = '0 0 ' + W + ' ' + H, par = (slot === 'slider' || (art === 'window' && !PIC[slot]) ? 'xMax' : 'xMid') + (slot === 'portrait' || (slot === 'dating' && PIC.dating) ? 'YMin' : 'YMid') + ' slice';
+    var W = sq ? 100 : tall ? 90 : 160, H = sq ? 100 : tall ? 160 : 90, vb = '0 0 ' + W + ' ' + H, par = (slot === 'slider' || (art === 'window' && !PIC[slot]) ? 'xMax' : 'xMid') + (PIC[slot] && /^(portrait|dating|trailer)$/.test(slot) ? 'YMin' : 'YMid') + ' slice';
     var inner = PIC[slot] ? '<image href="' + PIC[slot] + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" preserveAspectRatio="' + par + '"/>'
       : '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" viewBox="' + vb + '" preserveAspectRatio="' + par + '">' + ART[art](W, H) + '</svg>';
     return '<clipPath id="' + id + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '"/></clipPath><g clip-path="url(#' + id + ')" data-slot="' + slot + '">' + inner + '</g>';
@@ -265,17 +265,24 @@
       else s += ft(tx, y + h * 0.58, head, hs, '#fff', max, { d: 1, w: 600 }) + ft(tx, y + h * 0.84, A.brand + ' · ' + sub, 8, MUTE, max) + btn(bx, y + (h - bh) / 2, bw, bh, cta, bs);
       return s + tag(x + 4, y + 3, label, big ? 7 : ph ? 4.8 : 5.5) + (o.close ? closeX(x + w - 9, y + 9, ph ? 4.5 : 6) : '');
     }
-    var low = h < 130, words = w >= 88 && h >= 50, drawn = words && !PIC[slot];
+    var low = h < 130, words = w >= 88 && h >= 50, drawn = words && !PIC[slot], film = !drawn && R > 1.4 && h > 180;
+    if (low && words && !drawn && (w >= 150 || R > 1.4)) return s + besideFace(x, y, w, h, A, slot, { head: head, cta: cta, lift: o.lift }) + tag(x + 4, y + 4, label, ls) + (o.close ? closeX(x + w - 9, y + 9, Math.min(6.5, h * 0.1)) : '');
     s += drawn ? r(x, y, w, h, '#1a0518', rx) + pic(x, y, w, h * (low ? 0.64 : 0.76), slot, A.art, rx) : pic(x, y, w, h, slot, A.art, rx);
     if (words) {
       var u = Math.min(w / 11, h / 6.4, o.lift && low ? 12.5 : 21), bh2 = Math.max(u * 0.92, 10), bs2 = bh2 * 0.46, bw2 = Math.min(w - 16, wid(cta, bs2) + bs2 * 3), by = y + h - bh2 - Math.max(5, u * 0.5) - (o.lift || 0), cx = x + w / 2, lines = [head], yy;
       if (wid(head, u, 1) > w - 16 && !low) lines = two(head);
-      s += r(x, y, w, h, g(drawn ? 'up2' : 'up'), rx) + btn(cx - bw2 / 2, by, bw2, bh2, cta, bs2);
+      s += r(x, y, w, h, g(drawn ? 'up2' : film ? 'up3' : 'up'), rx) + btn(cx - bw2 / 2, by, bw2, bh2, cta, bs2);
       yy = by - u * 0.55;
-      if (!low || (h > 95 && w < 150)) { s += ft(cx, yy, sub, Math.max(u * 0.5, 5.8), CREAM, w - 14, { a: 'middle' }); yy -= Math.max(u * 0.5, 5.8) + u * 0.42; }
+      if (!film && (!low || (h > 95 && w < 150))) { s += ft(cx, yy, sub, Math.max(u * 0.5, 5.8), CREAM, w - 14, { a: 'middle' }); yy -= Math.max(u * 0.5, 5.8) + u * 0.42; }
       for (var i = lines.length - 1; i >= 0; i--) { s += ft(cx, yy, lines[i], u, '#fff', w - 14, { d: 1, a: 'middle', w: 600 }); yy -= u * 1.08; }
     }
     return s + tag(x + 4, y + 4, label + (w > 130 && h > 90 && !o.plain ? ' · ' + A.brand.replace('&amp;', '+') : ''), ls) + (o.close ? closeX(x + w - 9, y + 9, Math.min(6.5, h * 0.1)) : '');
+  }
+  /* a short ad with a photo: the words on the left, the face on the right, neither over the other */
+  function besideFace(x, y, w, h, A, slot, o) {
+    var pw = w * 0.68, u = Math.min(w / 12.5, 14), bh = Math.max(12, u * 0.95), bs = bh * 0.48, tx = x + 10, by = y + h - bh - 8 - (o.lift || 0), L = two(o.head), rx = 6;
+    return r(x, y, w, h, '#2a0b28', rx) + pic(x + w - pw, y, pw, h, slot, A.art, rx) + r(x + w - pw - 1, y, pw * 0.5, h, g('left')) +
+      ft(tx, by - u * 1.65, L[0], u, '#fff', w * 0.46, { d: 1, w: 600 }) + ft(tx, by - u * 0.6, L[1], u, '#fff', w * 0.46, { d: 1, w: 600 }) + btn(tx, by, wid(o.cta, bs) + bs * 2.6, bh, o.cta, bs);
   }
   /* a sponsored tile in a grid or a row */
   function tile(x, y, w, h, key, o) {
@@ -404,7 +411,7 @@
     trailer: function (c) {
       return tiles(c, function (i, x, y, w, h) {
         if (i !== (c.m ? 2 : 5)) return;
-        var cx = x + w / 2, cy = y + h / 2, q = c.m ? 8 : 13;
+        var q = c.m ? 6.5 : 10, cx = x + w - q - 5, cy = y + h - q - 10; // in the corner, off the face
         return tile(x, y, w, h, 'key', { label: 'Ad · Preview', extra: c_(cx, cy, q, '#0a0309', 'fill-opacity=".6"') + p('M' + (cx - q * 0.3) + ' ' + (cy - q * 0.45) + 'l' + q * 0.85 + ' ' + q * 0.45 + 'l' + -q * 0.85 + ' ' + q * 0.45 + 'z', '#fff') + r(x + 5, y + h - 6, w - 10, 2, '#fff', 1, 'fill-opacity=".35"') + r(x + 5, y + h - 6, (w - 10) * 0.6, 2, '#9bdb4d', 1) });
       });
     },
