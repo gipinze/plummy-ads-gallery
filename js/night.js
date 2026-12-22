@@ -125,7 +125,7 @@
   /* one picture box: the slot's file when there is one, else the drawn art */
   function pic(x, y, w, h, slot, art, rx) {
     var id = P + 'clip' + (uid++), R = w / h, sq = /^(mirror|moon|oil)$/.test(art) || (art === 'headphones' && R > 0.7 && R < 1.4), tall = R < 0.8 && /^(curtain|headphones)$/.test(art);
-    var W = sq ? 100 : tall ? 90 : 160, H = sq ? 100 : tall ? 160 : 90, vb = '0 0 ' + W + ' ' + H, par = (slot === 'slider' || (art === 'window' && !PIC[slot]) ? 'xMax' : 'xMid') + (slot === 'portrait' ? 'YMin' : 'YMid') + ' slice';
+    var W = sq ? 100 : tall ? 90 : 160, H = sq ? 100 : tall ? 160 : 90, vb = '0 0 ' + W + ' ' + H, par = (slot === 'slider' || (art === 'window' && !PIC[slot]) ? 'xMax' : 'xMid') + (slot === 'portrait' || (slot === 'dating' && PIC.dating) ? 'YMin' : 'YMid') + ' slice';
     var inner = PIC[slot] ? '<image href="' + PIC[slot] + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" preserveAspectRatio="' + par + '"/>'
       : '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" viewBox="' + vb + '" preserveAspectRatio="' + par + '">' + ART[art](W, H) + '</svg>';
     return '<clipPath id="' + id + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '"/></clipPath><g clip-path="url(#' + id + ')" data-slot="' + slot + '">' + inner + '</g>';
@@ -361,8 +361,8 @@
       return q.s + r(B.x + B.w - bw - 6, B.y + B.h - bh - 24, bw, bh, '#0a0309', 3, 'fill-opacity=".7" stroke="#fff" stroke-opacity=".6"') + t(B.x + B.w - bw / 2 - 6, B.y + B.h - 24 - bh * 0.32, 'Skip ›', c.m ? 6 : 8.5, '#fff', { a: 'middle', w: 600 }) + rest(c, c.m ? 158 : 314, 1);
     },
     pause: function (c) {
-      var q = watch(c, { at: 0.42, dim: true, paused: true }), B = q.B, w = c.m ? 120 : 210, h = c.m ? 74 : 150;
-      return q.s + ad(B.x + (B.w - w) / 2, B.y + (c.m ? 7 : 32), w, h, 'glasses', { close: true }) + rest(c, c.m ? 158 : 314, 2);
+      var q = watch(c, { at: 0.42, dim: true, paused: true }), B = q.B, w = c.m ? 104 : 200, h = c.m ? 82 : 180;
+      return q.s + ad(B.x + (B.w - w) / 2, B.y + (c.m ? 4 : 20), w, h, 'glasses', { close: true }) + rest(c, c.m ? 158 : 314, 2);
     },
     endcard: function (c) {
       var q = watch(c, { at: 1, dim: true, paused: true }), B = q.B, w = c.m ? 74 : 172, h = c.m ? 48 : 112, y = B.y + (c.m ? 24 : 54), x1 = B.x + (c.m ? 12 : 28), x2 = B.x + B.w - w - (c.m ? 12 : 28);
@@ -577,11 +577,11 @@
       }) + (c.m ? r(110, 9, 38, 12, PINK, 6) + t(126, 17.3, 'Discreet', 5.8, '#fff', { a: 'middle', w: 600 }) + c_(142, 15, 3.6, '#fff') : r(530, 41, 94, 16, PINK, 8) + t(540, 52, 'Discreet mode', 8, '#fff', { w: 600 }) + c_(615, 49, 5.4, '#fff'));
     },
     dco: function (c) {
-      var x = c.m ? 8 : 452, y = c.m ? 158 : 44, w = c.m ? 164 : 172, h = c.m ? 112 : 158, s = watch(c, { side: false }).s + ad(x, y, w, h, 'glasses', { head: 'Berlin, 23:40', sub: 'The bars are full. So are we.', plain: 1 });
+      var x = c.m ? 8 : 452, y = c.m ? 158 : 44, w = c.m ? 164 : 172, h = c.m ? 122 : 158, s = watch(c, { side: false }).s + ad(x, y, w, h, 'glasses', { head: 'Berlin, 23:40', sub: 'The bars are full. So are we.', plain: 1 });
       y += h + 14; s += t(x, y, 'Why this one', 7.5, MUTE); var cx = x;
       ['Berlin', 'Late night', 'Couples'].forEach(function (n) { var ww = wid(n, 6.5) + 12; s += r(cx, y + 6, ww, 13, '#2b122b', 6.5, 'stroke="#ff8fb8" stroke-width=".7"') + t(cx + ww / 2, y + 14.8, n, 6.5, CREAM, { a: 'middle' }); cx += ww + 5; });
       y += 34; s += t(x, y, 'The same campaign, other moments', 7.5, MUTE);
-      [['plum', 'slider', 'Noon'], ['moon', 'showreminder', 'Sunday'], ['window', 'photo', 'Rain']].forEach(function (a, i) { var ww = (w - 16) / 3, hh = c.m ? 32 : 44; s += pic(x + i * (ww + 8), y + 7, ww, hh, a[1], a[0], 5) + t(x + i * (ww + 8) + ww / 2, y + hh + 17, a[2], 7, CREAM, { a: 'middle' }); });
+      [['plum', 'slider', 'Noon'], ['moon', 'showreminder', 'Sunday'], ['window', 'photo', 'Rain']].forEach(function (a, i) { var ww = (w - 16) / 3, hh = c.m ? 23 : 44; s += pic(x + i * (ww + 8), y + 7, ww, hh, a[1], a[0], 5) + t(x + i * (ww + 8) + ww / 2, y + hh + 17, a[2], 7, CREAM, { a: 'middle' }); });
       return s + (c.m ? '' : side(328, 2) + rest(c, 314, 3));
     },
     shopscene: function (c) {
