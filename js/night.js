@@ -241,7 +241,7 @@
     glasses: { art: 'glasses', slot: 'dating', brand: 'Two Glasses', head: 'Up late too?', sub: 'Dating for night owls', cta: 'Join free' },
     key: { art: 'key', slot: 'trailer', brand: 'Red Key Films', head: 'Some doors open late', sub: 'New film, out Friday', cta: 'Watch trailer' },
     moon: { art: 'moon', slot: 'showreminder', brand: 'Moonlit AI', head: 'Still awake?', sub: 'An AI character to talk to', cta: 'Say hello' },
-    silk: { art: 'oil', slot: 'shop', brand: 'Silk &amp; Candle', head: 'Take it slow', sub: 'Oils, candles, soft things', cta: 'Shop now' }
+    silk: { art: 'oil', slot: 'shop', brand: 'Silk &amp; Candle', head: 'Take it slow', sub: 'Lace, silk, candles', cta: 'Shop now' }
   };
   function wid(s, size, d) { return s.replace(/&\w+;/g, '&').length * size * (d ? 0.53 : 0.56); }
   /* text no wider than max */
