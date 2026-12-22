@@ -546,7 +546,8 @@
     skin: function (c) {
       if (c.m) return '';
       var s = bar(c) + pic(0, 32, 640, 368, 'skin', 'curtain', 0) + r(0, 32, 640, 368, '#1a0614', 0, 'fill-opacity=".35"');
-      [60, 580].forEach(function (x) { s += neon(p('M' + x + ' 96c-5-8-17-5-17 4 0 8 10 13 17 19 7-6 17-11 17-19 0-9-12-12-17-4z', 'none', 'stroke="#ff8fb8" stroke-width="2.2"')) + t(x, 160, 'Velvet', 19, '#fff', { d: 1, a: 'middle', w: 600 }) + t(x, 180, 'Room', 19, '#fff', { d: 1, a: 'middle', w: 600 }) + t(x, 202, 'Opening night', 8.5, CREAM, { a: 'middle' }) + t(x, 215, 'Friday, 21:00', 8.5, CREAM, { a: 'middle' }) + btn(x - 38, 230, 76, 20, 'Come in', 9); });
+      var up = PIC.skin ? 46 : 0; /* with a picture the words sit above the faces */
+      s += '<g transform="translate(0 -' + up + ')">'; [60, 580].forEach(function (x) { s += neon(p('M' + x + ' 96c-5-8-17-5-17 4 0 8 10 13 17 19 7-6 17-11 17-19 0-9-12-12-17-4z', 'none', 'stroke="#ff8fb8" stroke-width="2.2"')) + t(x, 160, 'Velvet', 19, '#fff', { d: 1, a: 'middle', w: 600 }) + t(x, 180, 'Room', 19, '#fff', { d: 1, a: 'middle', w: 600 }) + t(x, 202, 'Opening night', 8.5, CREAM, { a: 'middle' }) + t(x, 215, 'Friday, 21:00', 8.5, CREAM, { a: 'middle' }) + btn(x - 38, 230, 76, 20, 'Come in', 9); }); s += '</g>';
       return s + tag(6, 38, 'Ad', 6.5) + r(120, 32, 400, 368, '#12060f') + rows(c, { x: 132, w: 376, cols: 3, y: 46 }) + halo(2, 34, 116, 364, 0) + halo(522, 34, 116, 364, 0);
     },
     ask: function (c) {
