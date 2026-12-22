@@ -529,6 +529,15 @@
       s += circ(col.x + col.w - 4, gy + gh / 2 + 8, 8, 'wf-arrow');
       return s + hl(col.x, gy, col.w, gh, 6);
     },
+    chapter: function (c) {
+      var top = c.m ? 128 : 150, h = c.m ? 66 : 62, g = article(c, { gap: [top, h + (c.m ? 52 : 58)] }), s = g.s, x = g.col.x, w = g.col.w, p = c.m ? 26 : 38, y = top + (c.m ? 24 : 24);
+      s += t(x, top + 6, 'Advertisement', 'wf-muted', c.m ? 5.5 : 6.5) + t(x, top + (c.m ? 17 : 18), 'Chapter 4 is brought to you by Brand', 'wf-ink', c.m ? 7.5 : 9.5, null, 600);
+      s += hl(x, y, w, p + 12, 8) + r(x, y, w, p + 12, 'wf-card', 8) + photo(x + 6, y + 6, p, p);
+      s += t(x + p + 14, y + (c.m ? 17 : 22), 'Hear this story', 'wf-adlabel', c.m ? 7 : 9, null, 600) + ln(x + p + 14, y + (c.m ? 23 : 30), c.m ? 48 : 130, 'wf-line2', 3.5);
+      s += r(x + w - (c.m ? 46 : 72), y + p / 2 - 2, c.m ? 40 : 62, 16, 'wf-cta', 8) + t(x + w - (c.m ? 26 : 41), y + p / 2 + 8.5, 'Listen', 'wf-cta-ink', 7, 'middle', 600);
+      s += t(x, y + p + (c.m ? 32 : 36), 'Chapter 4', 'wf-heading', c.m ? 9 : 12, null, 600);
+      return s;
+    },
     toysync: function (c) {
       var g = watch(c, { under: false }), s = g.s;
       var x = c.m ? 8 : 16, y = c.m ? 160 : 318, w = c.m ? 164 : 420, h = c.m ? 40 : 30;

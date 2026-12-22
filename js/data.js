@@ -1058,10 +1058,10 @@ window.PLUMMY = {
    "name": "Chapter sponsor",
    "market": "story sponsorship",
    "cat": "shop",
-   "status": "idea",
+   "status": "built",
    "pitch": "\"Chapter 4 is brought to you by Brand\", with a small card between chapters of a text story.",
    "points": [
-    "Once per story page",
+    "Once per story page, before a chapter the reader has not reached yet",
     "Often the audio version or an AI companion",
     "Matched to the story's tags"
    ],
@@ -1071,7 +1071,7 @@ window.PLUMMY = {
     "toys"
    ],
    "price": "Flat fee, CPA",
-   "scene": "toysync"
+   "scene": "chapter"
   }
  ]
 };
