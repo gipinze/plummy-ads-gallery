@@ -8,6 +8,7 @@ window.PLUMMY_PICTURES = {
   "player": "img/slots/player.jpg",
   "portrait": "img/slots/portrait.jpg",
   "shop": "img/slots/shop.jpg",
+  "showreminder": "img/slots/showreminder.jpg",
   "skin": "img/slots/skin.jpg",
   "slider": "img/slots/slider.jpg",
   "trailer": "img/slots/trailer.jpg"
