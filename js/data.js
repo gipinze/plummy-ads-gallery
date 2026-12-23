@@ -375,12 +375,12 @@ window.PLUMMY = {
    "name": "Sponsored tag",
    "market": "sponsored keyword",
    "cat": "grid",
-   "status": "idea",
+   "status": "built",
    "pitch": "One tag in the video's tag row, marked as an ad, leads to the studio's page for that category.",
    "points": [
     "Only a tag the video already has, or its group",
-    "Never more than one",
-    "Looks like the site's own tags, with \"Ad\""
+    "One per page, after the site's own tags, in their look, starting with \"Ad\"",
+    "Never cut and never pushes the page down: no room, no tag"
    ],
    "buyers": [
     "vod",

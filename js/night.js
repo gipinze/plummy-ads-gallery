@@ -439,11 +439,11 @@
     },
     sponsoredtag: function (c) {
       var s = watch(c, { name: 'The late checkout' }).s, y = c.m ? 156 : 308, x = c.m ? 8 : 16, z = c.m ? 6.5 : 8.5, row = 0;
-      ['Hotel', 'Couples', '*Red Key Films', 'Late night', 'Story'].forEach(function (n) {
+      (c.m ? ['Hotel', 'Couples', '*Red Key Films'] : ['Hotel', 'Couples', 'Late night', '*Hotel · Red Key Films']).forEach(function (n) {
         var on = n[0] === '*', l = on ? 'Ad · ' + n.slice(1) : n, w = wid(l, z) + z * 2, h = z + 8;
         if (x + w > (c.m ? 172 : 436)) { x = 8; row++; }
         var yy = y + row * (h + 5);
-        s += (on ? halo(x, yy, w, h, h / 2) : '') + r(x, yy, w, h, on ? g('cta') : '#2b122b', h / 2) + t(x + w / 2, yy + h / 2 + z * 0.36, l, z, on ? '#2a0820' : MUTE, { a: 'middle', w: on ? 600 : 400 }); x += w + 6;
+        s += (on ? halo(x, yy, w, h, h / 2) : '') + r(x, yy, w, h, '#2b122b', h / 2) + t(x + w / 2, yy + h / 2 + z * 0.36, l, z, on ? CREAM : MUTE, { a: 'middle', w: on ? 600 : 400 }); x += w + 6;
       });
       return s + rest(c, c.m ? 200 : 336, 1);
     },
