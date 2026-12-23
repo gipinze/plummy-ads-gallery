@@ -479,6 +479,14 @@
       s = watch(c, { side: false }).s + ad(452, 44, 172, 204, 'velvet', { label: lab, plain: 1 });
       return s + t(452, 264, 'Picked for this scene', 7.5, MUTE) + side(274, 3) + rest(c, 314, 1);
     },
+    /* the cover left; label, title, both lengths, price and button right, as the unit draws it */
+    fullversion: function (c) {
+      var s = watch(c, { name: 'The late checkout, scene 1', time: '6:00' }).s, x = c.m ? 8 : 16, y = c.m ? 156 : 308, w = c.m ? 164 : 420, h = c.m ? 98 : 84, pw = c.m ? 46 : 48, tx = x + pw + (c.m ? 18 : 22);
+      s += card(x, y, w, h) + pic(x + 9, y + 9, pw, c.m ? 69 : 66, 'trailer', 'key', 5);
+      if (c.m) s += t(tx, y + 15, 'Ad · Red Key Films', 5.5, MUTE) + t(tx, y + 28, 'The late checkout', 10, '#fff', { d: 1, w: 600 }) + t(tx, y + 39, 'You are watching a 6 min', 6.5, CREAM) + t(tx, y + 48, 'clip. The full film is', 6.5, CREAM) + t(tx, y + 57, '32 min.', 6.5, CREAM) + t(tx, y + 69, '€9.99', 7.5, '#fff', { w: 600 }) + btn(tx, y + 75, 88, 15, 'See the full film', 7);
+      else s += t(tx, y + 19, 'Ad · Red Key Films', 7, MUTE) + t(tx, y + 37, 'The late checkout', 15, '#fff', { d: 1, w: 600 }) + t(tx, y + 52, 'You are watching a 6 min clip. The full film is 32 min.', 8.5, CREAM) + t(tx, y + 69, '€9.99', 9.5, '#fff', { w: 600 }) + btn(x + w - 112, y + h - 28, 100, 19, 'See the full film', 8.5);
+      return s + rest(c, c.m ? 268 : 404, 1);
+    },
     dealcard: function (c) {
       var x = c.m ? 8 : 452, y = c.m ? 158 : 44, w = c.m ? 164 : 172, h = c.m ? 126 : 196, ih = c.m ? 0 : 84, s = watch(c, { side: false }).s + card(x, y, w, h);
       if (c.m) s += pic(x + 10, y + 10, 40, 40, 'slider', 'plum', 7) + tag(x + 58, y + 10, 'Ad · Midnight Club', 5.2) + t(x + 58, y + 37, '7 nights free', 11.5, '#fff', { d: 1, w: 600 }) + t(x + 58, y + 48, 'Then €9.99 a month', 6, MUTE);

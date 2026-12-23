@@ -490,6 +490,24 @@ window.PLUMMY = {
    "scene": "performer"
   },
   {
+   "id": "fullversion",
+   "name": "Full version card",
+   "market": "film promotion",
+   "cat": "offers",
+   "status": "built",
+   "pitch": "Under a clip: the studio's full film this clip comes from, with both lengths, the price and a link.",
+   "points": [
+    "Only for videos the studio listed itself, never a guess",
+    "Lengths and price only when the studio gives them",
+    "The video's id never leaves the page"
+   ],
+   "buyers": [
+    "vod"
+   ],
+   "price": "CPC, CPA (sale)",
+   "scene": "fullversion"
+  },
+  {
    "id": "nearby",
    "name": "Honest nearby card",
    "market": "dating offer",
