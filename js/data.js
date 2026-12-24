@@ -996,6 +996,25 @@ window.PLUMMY = {
    "scene": "shopscene"
   },
   {
+   "id": "giftfinder",
+   "name": "Gift finder",
+   "market": "shopping guide",
+   "cat": "shop",
+   "status": "built",
+   "pitch": "Two taps, who it is for and the budget, then up to three products with price and shop.",
+   "points": [
+    "The answers never leave the page",
+    "Only answers that lead to a product are offered",
+    "Every price with the day it was read"
+   ],
+   "buyers": [
+    "toys",
+    "aff"
+   ],
+   "price": "CPA (sale)",
+   "scene": "giftfinder"
+  },
+  {
    "id": "carousel",
    "name": "Product carousel",
    "market": "product ads",

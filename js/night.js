@@ -353,13 +353,16 @@
   function bubble(x, y, w, s, size, me) { return r(x, y, w, size + 10, me ? '#5a1f52' : '#33183a', (size + 10) / 2) + t(x + 8, y + size + 3.6, s, size, CREAM); }
   /* a small product card */
   var GOODS = [['Warm oil', '€19', 'bottle'], ['Slow candle', '€24', 'candle'], ['Silk mask', '€29', 'mask'], ['Gift box', '€49', 'box']];
-  function good(x, y, w, h, i) {
-    var G = GOODS[i], ih = h - (w < 85 && h < 80 ? 24 : 26), cx = x + w / 2, cy = y + 4 + ih / 2, k = Math.min(ih, w) / 60, d;
-    d = { bottle: r(-9, -10, 18, 32, g('plum'), 5) + r(-4, -20, 8, 11, '#12040f', 2) + r(-5, 0, 10, 11, '#ffe9f1', 1.5, 'fill-opacity=".85"'),
+  function goodPic(x, y, w, h, i) {
+    var d = { bottle: r(-9, -10, 18, 32, g('plum'), 5) + r(-4, -20, 8, 11, '#12040f', 2) + r(-5, 0, 10, 11, '#ffe9f1', 1.5, 'fill-opacity=".85"'),
       candle: c_(0, -8, 20, g('warm')) + r(-10, 0, 20, 22, '#ffe0ea', 3) + p('M0-18c4 6 4 9 0 13-4-4-4-7 0-13z', '#ffd28a'),
       mask: p('M-24-4C-14-14-6-8 0-8S14-14 24-4C22 12 8 12 0 4-8 12-22 12-24-4Z', g('plum'), 'stroke="#ff8fb8" stroke-width=".8"') + p('M-24-4l-6-5M24-4l6-5', 'none', 'stroke="#ff8fb8" stroke-width="1.4"'),
-      box: r(-18, -8, 36, 28, g('plum'), 3) + r(-20, -13, 40, 9, '#7a2268', 2) + r(-3, -13, 6, 33, '#ff8fb8') + p('M0-13c-8-10-14-3-8 0zm0 0c8-10 14-3 8 0z', '#ff8fb8') }[G[2]];
-    return r(x, y, w, h, CARD, 6, 'stroke="#4a2145"') + r(x + 4, y + 4, w - 8, ih, g('n0'), 4) + '<g transform="translate(' + cx + ' ' + cy + ') scale(' + k.toFixed(2) + ')">' + d + '</g>' + ft(x + 6, y + h - 13, G[0], 7, CREAM, w - 12, { w: 600 }) + t(x + 6, y + h - 4.5, G[1], 7, '#ff8fb8', { w: 600 });
+      box: r(-18, -8, 36, 28, g('plum'), 3) + r(-20, -13, 40, 9, '#7a2268', 2) + r(-3, -13, 6, 33, '#ff8fb8') + p('M0-13c-8-10-14-3-8 0zm0 0c8-10 14-3 8 0z', '#ff8fb8') }[GOODS[i][2]];
+    return r(x, y, w, h, g('n0'), 4) + '<g transform="translate(' + (x + w / 2) + ' ' + (y + h / 2) + ') scale(' + (Math.min(h, w + 8) / 60).toFixed(2) + ')">' + d + '</g>';
+  }
+  function good(x, y, w, h, i) {
+    var G = GOODS[i], ih = h - (w < 85 && h < 80 ? 24 : 26);
+    return r(x, y, w, h, CARD, 6, 'stroke="#4a2145"') + goodPic(x + 4, y + 4, w - 8, ih, i) + ft(x + 6, y + h - 13, G[0], 7, CREAM, w - 12, { w: 600 }) + t(x + 6, y + h - 4.5, G[1], 7, '#ff8fb8', { w: 600 });
   }
 
   var MORE = {
@@ -606,6 +609,16 @@
       if (c.m) { for (var i = 0; i < n; i++) s += good(8 + (i % 2) * 86, y + 14 + Math.floor(i / 2) * 96, 78, 88, i); return s + halo(4, y + 10, 172, 192, 10); }
       for (var j = 0; j < n; j++) s += good(20 + j * 104, y + 15, 98, 68, j);
       return s + halo(16, y + 11, 420, 76, 8);
+    },
+    /* both questions answered: the answer line, three products with price and shop, the day the prices were read, "Start again" */
+    giftfinder: function (c) {
+      var gy = c.m ? 66 : 92, gh = c.m ? 212 : 206, a = article(c, { title: 'Gifts for a slow evening', by: 'Guides, 22 December', gap: [gy - 4, gh + 8] }), x = a.x, w = a.w, s = a.s + card(x, gy, w, gh), i, X, Y, tw = (w - 36) / 3;
+      s += t(x + 10, gy + 13, 'Advertisement', c.m ? 5.5 : 7, MUTE) + t(x + 10, gy + (c.m ? 27 : 31), 'Find a gift', c.m ? 12 : 16, '#fff', { d: 1, w: 600 }) + t(x + 10, gy + (c.m ? 39 : 46), 'For us · Up to €50', c.m ? 7.5 : 9.5, '#ff8fb8', { w: 600 });
+      for (i = 0; i < 3; i++) {
+        if (c.m) { Y = gy + 46 + i * 44; s += r(x + 8, Y, w - 16, 39, '#2b122b', 6, 'stroke="#4a2145"') + goodPic(x + 11, Y + 3, 36, 33, i) + t(x + 55, Y + 13, GOODS[i][0], 8, '#fff', { w: 600 }) + t(x + 55, Y + 23, GOODS[i][1], 8, '#ff8fb8', { w: 600 }) + t(x + 55, Y + 32, 'Silk &amp; Candle', 6, MUTE); }
+        else { X = x + 10 + i * (tw + 8); Y = gy + 54; s += r(X, Y, tw, 122, '#2b122b', 6, 'stroke="#4a2145"') + goodPic(X + 4, Y + 4, tw - 8, 78, i) + t(X + 8, Y + 95, GOODS[i][0], 9, '#fff', { w: 600 }) + t(X + 8, Y + 106, GOODS[i][1], 9, '#ff8fb8', { w: 600 }) + t(X + 8, Y + 116, 'Silk &amp; Candle', 7, MUTE); }
+      }
+      return s + (c.m ? t(x + 10, gy + 187, 'Prices from the shop, read on 22 Dec', 5.5, MUTE) + btn(x + 10, gy + 193, 58, 14, 'Start again', 6.5, 1) : t(x + 10, gy + 194, 'Prices from the shop, read on 22 Dec', 7, MUTE) + btn(x + w - 82, gy + 182, 72, 17, 'Start again', 8, 1));
     },
     carousel: function (c) {
       var gy = c.m ? 112 : 142, gh = c.m ? 134 : 146, a = article(c, { title: 'A slow evening, step by step', by: 'Guides, 22 December', gap: [gy, gh] }), x = a.x, w = a.w, s = a.s + card(x, gy, w, gh), i;
