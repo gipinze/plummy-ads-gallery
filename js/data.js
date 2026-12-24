@@ -371,6 +371,27 @@ window.PLUMMY = {
    "scene": "category"
   },
   {
+   "id": "removed",
+   "name": "Removed-video help",
+   "market": "404 page unit",
+   "cat": "grid",
+   "status": "built",
+   "pitch": "On \"This video was removed\" or an empty search: the site's own videos to watch next, and one offer under them.",
+   "points": [
+    "The site's videos come first, the ad after them",
+    "Never leads to other videos of a person named in the removed address",
+    "Nothing on a search page that has results"
+   ],
+   "buyers": [
+    "vod",
+    "cam",
+    "dating",
+    "ai"
+   ],
+   "price": "CPC, CPA",
+   "scene": "removed"
+  },
+  {
    "id": "sponsoredtag",
    "name": "Sponsored tag",
    "market": "sponsored keyword",

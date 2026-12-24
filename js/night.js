@@ -468,6 +468,13 @@
       });
       return s;
     },
+    /* the site's message, then its own videos as tiles, then one marked ad, as the unit draws them */
+    removed: function (c) {
+      var s = bar(c), x = c.m ? 8 : 16, w = c.m ? 78 : 143, h = c.m ? 44 : 80, gap = c.m ? 8 : 12, y = c.m ? 82 : 118, cols = c.m ? 2 : 4;
+      s += t(x, c.m ? 43 : 60, 'This video was removed', c.m ? 12 : 20, CREAM, { d: 1, w: 600 }) + t(x, c.m ? 54 : 76, 'It is no longer on this site.', c.m ? 6.5 : 9, MUTE) + t(x, c.m ? 75 : 108, 'Maybe you were looking for:', c.m ? 8.5 : 12, CREAM, { w: 600 });
+      ['City lights', 'Rooftop at dusk', 'The slow train', 'Room 214'].forEach(function (n, i) { var X = x + (i % cols) * (w + gap), Y = y + Math.floor(i / cols) * 62; s += thumb(X, Y, w, h, i + 1, false) + t(X, Y + h + (c.m ? 9 : 13), n, c.m ? 6.8 : 9, CREAM); });
+      return s + (c.m ? ad(15, 214, 150, 125, 'key', { plain: 1 }) : ad(200, 232, 240, 152, 'key', { plain: 1 }));
+    },
     photoviewer: function (c) {
       var s = r(0, 0, c.W, c.H, '#070207'), x = c.m ? 10 : 190, w = c.m ? 160 : 260, y = c.m ? 60 : 44, h = c.m ? 240 : 300;
       s += t(c.m ? 10 : 20, c.m ? 24 : 26, '8 / 24', c.m ? 8 : 10, CREAM) + closeX(c.W - 18, 20, 8);
