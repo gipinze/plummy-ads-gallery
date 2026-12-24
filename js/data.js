@@ -379,7 +379,7 @@ window.PLUMMY = {
    "pitch": "On \"This video was removed\" or an empty search: the site's own videos to watch next, and one offer under them.",
    "points": [
     "The site's videos come first, the ad after them",
-    "Never leads to other videos of a person named in the removed address",
+    "Made to avoid other videos of a person named in the removed address",
     "Nothing on a search page that has results"
    ],
    "buyers": [
