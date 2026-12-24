@@ -378,6 +378,17 @@
       var q = watch(c, { at: 1, dim: true, paused: true }), B = q.B, w = c.m ? 74 : 172, h = c.m ? 48 : 112, y = B.y + (c.m ? 24 : 54), x1 = B.x + (c.m ? 12 : 28), x2 = B.x + B.w - w - (c.m ? 12 : 28);
       return q.s + t(x1, y - 6, 'Watch next', c.m ? 6.5 : 10, '#fff', { w: 600 }) + thumb(x1, y, w, h, 1, false) + (c.m ? tile(x2, y, w, h, 'club', { title: false }) : ad(x2, y, w, h, 'club')) + rest(c, c.m ? 158 : 314, 3);
     },
+    /* the tag above the bar and, on a desktop, the card a tap opens; the mark on the bar is the booked moment */
+    scenemarker: function (c) {
+      var q = watch(c, { at: 0.42 }), B = q.B, s = q.s, x = B.x + (c.m ? 6 : 12), h = c.m ? 17 : 22, w = c.m ? 122 : 172, y = q.by - h - (c.m ? 9 : 10), f = c.m ? 7.6 : 9.6;
+      s += r(q.tx + q.tw * 0.4 - 1.5, q.by - 0.5, 3, 7.5, '#ffc27a', 1);
+      if (!c.m) {
+        var cw = 236, ch = 84, cy = y - ch - 7, tx = x + 82;
+        s += card(x, cy, cw, ch, 10) + pic(x + 9, cy + 9, 64, 66, 'shop', 'oil', 7) + t(tx, cy + 19, 'Ad · Silk &amp; Candle', 7, MUTE) + t(tx, cy + 36, 'Warm candle oil', 14, '#fff', { d: 1, w: 600 }) + t(tx, cy + 49, '€24.00', 9, '#ff8fb8', { w: 600 }) + btn(tx, cy + 56, 80, 18, 'See it', 8.5);
+      }
+      s += r(x, y, w, h, '#12040f', h / 2, 'stroke="#ff8fb8" stroke-width=".9"') + t(x + (c.m ? 7 : 10), y + h * 0.66, 'Ad', f * 0.88, CREAM) + t(x + (c.m ? 20 : 28), y + h * 0.66, 'Seen in this scene' + (c.m ? ' ↗' : ''), f, '#fff', { w: 600 }) + closeX(x + w - h / 2, y + h / 2, c.m ? 4.5 : 6);
+      return s + rest(c, c.m ? 158 : 314, 2);
+    },
     midroll: function (c) {
       var q = watch(c, { at: 0.5, art: function (B) { return ad(B.x, B.y, B.w, B.h, 'nightcap', { label: 'Ad between scenes · 0:06', rx: c.m ? 0 : 5, lift: 14, plain: 1 }); } }), s = q.s;
       [0.25, 0.5, 0.78].forEach(function (f, i) { s += r(q.tx + q.tw * f - 1.5, q.by - 0.5, 3, 7.5, i === 1 ? '#9bdb4d' : '#fff', 1); });

@@ -159,6 +159,25 @@ window.PLUMMY = {
    "scene": "slider"
   },
   {
+   "id": "scenemarker",
+   "name": "Scene marker",
+   "market": "shoppable video hotspot",
+   "cat": "player",
+   "status": "built",
+   "pitch": "At a moment a brand has booked, a slim tag in the player: \"Seen in this scene\". A tap opens a small card, and the video keeps playing.",
+   "points": [
+    "Only moments booked by hand, per video: nothing is guessed from the picture",
+    "At most two per video, a minute or more apart; closing one ends them for the visit",
+    "On phones the tag itself is the link, so no card covers the picture"
+   ],
+   "buyers": [
+    "toys",
+    "vod"
+   ],
+   "price": "Flat fee per video, CPC, CPA",
+   "scene": "scenemarker"
+  },
+  {
    "id": "midroll",
    "name": "Scene-break mid-roll",
    "market": "mid-roll",
