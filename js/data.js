@@ -1149,6 +1149,26 @@ window.PLUMMY = {
    ],
    "price": "Flat fee, CPA",
    "scene": "chapter"
+  },
+  {
+   "id": "storypack",
+   "name": "Story sponsor pack",
+   "market": "story sponsorship / in-text",
+   "cat": "shop",
+   "status": "built",
+   "pitch": "One brand sponsors a text story: \"Presented by Brand\" on a thin reading bar, and one or two booked words that open a small card.",
+   "points": [
+    "At most two words per story, each with a dotted underline; the card opens on a tap or under the mouse, and says \"Ad\"",
+    "A booked word that looks like part of a name is skipped; the site's writers agree first",
+    "The brand is not told which story is being read"
+   ],
+   "buyers": [
+    "toys",
+    "vod",
+    "ai"
+   ],
+   "price": "Flat fee per story, CPC",
+   "scene": "storypack"
   }
  ]
 };

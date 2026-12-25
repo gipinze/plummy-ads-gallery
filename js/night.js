@@ -389,6 +389,28 @@
       s += r(x, y, w, h, '#12040f', h / 2, 'stroke="#ff8fb8" stroke-width=".9"') + t(x + (c.m ? 7 : 10), y + h * 0.66, 'Ad', f * 0.88, CREAM) + t(x + (c.m ? 20 : 28), y + h * 0.66, 'Seen in this scene' + (c.m ? ' ↗' : ''), f, '#fff', { w: 600 }) + closeX(x + w - h / 2, y + h / 2, c.m ? 4.5 : 6);
       return s + rest(c, c.m ? 158 : 314, 2);
     },
+    /* a story, scrolled down: the reading bar at the top edge, the sponsor's tag, two booked words and the card of the first one */
+    storypack: function (c) {
+      var x = c.m ? 10 : 100, w = c.m ? 160 : 440, fs = c.m ? 7.2 : 11, lh = c.m ? 11 : 17, s = r(0, 0, c.W, c.H, g('page')), y = c.m ? 42 : 62, wx, wy;
+      /* lines of the story; {word} is a booked one, always first on its line, so its underline needs no measuring of the words before it */
+      var L = c.m ? ['The lamp had gone out an hour ago. On the', 'sill of room twelve stood a tall old', '{candle}, half burnt, and the rain ran', '', '', '', '', '', '', '', '', '', 'The bed was still made, with its two', '{silk sheets} folded back at one corner.', 'Below them the last train pulled out, all', 'its windows lit.', '', 'Nobody looked at the clock again until', 'the kettle began to sing. Morning could', 'wait outside, like everybody else.', '', 'She laughed, and took the other chair.', 'The city went on blinking, floor by floor.', '', '“Tell me about the red umbrella,” he said,', 'and she did, from the very beginning.', '', 'By then the rain had stopped.', '', 'Room twelve stayed taken.']
+        : ['The lamp had gone out an hour ago. On the sill of room twelve stood one last', '{candle}, half burnt, and the rain ran sideways down the window behind it.', '', '“You kept the room,” she said. “I kept the view,” he said, and moved his coat', 'from the other chair. The city went on blinking, floor by floor.', '', 'She sat down and told him about the train, the wrong platform, and the man', 'with the red umbrella who knew every station by heart.', '', '', '{Silk sheets} lay folded back at one corner of the bed. Below them the last', 'train pulled out, all its windows lit, and nobody looked at the clock again.', '', 'Morning could wait outside, like everybody else. When the kettle began to', 'sing, neither of them got up.', '', '“Tell me about the red umbrella,” he said, and she did, from the very', 'beginning. By then the rain had stopped.', '', 'Room twelve stayed taken.'];
+      L.forEach(function (l, i) {
+        var m = /^\{(.+?)\}(.*)$/.exec(l), ly = y + i * lh, ww;
+        if (!m) { s += t(x, ly, l, fs, '#dcc0d2'); return; }
+        ww = m[1].length * fs * (m[1] === 'candle' ? 0.525 : 0.46);
+        if (!wx) { wx = x; wy = ly; }
+        s += '<text x="' + x + '" y="' + ly + '" font-size="' + fs + '" fill="#fff" textLength="' + ww.toFixed(1) + '" style="font-family:Inter,Arial,sans-serif">' + m[1] + '</text>' + p('M' + x + ' ' + (ly + 2.6) + 'h' + ww.toFixed(1), 'none', 'stroke="#ff8fb8" stroke-width="1.2" stroke-dasharray="1.4 1.6"') + c_(x + ww + 3, ly - fs * 0.62, c.m ? 1.3 : 1.9, '#ff8fb8') + t(x + ww + (c.m ? 5 : 6.5) + (m[2][0] === ' ' ? 1.5 : 0), ly, m[2].trim(), fs, '#dcc0d2');
+      });
+      s += r(0, 0, c.W, c.m ? 2.6 : 3.5, '#2b122b') + r(0, 0, c.W * 0.38, c.m ? 2.6 : 3.5, g('cta'));
+      var pw = c.m ? 70 : 194, ph = c.m ? 15 : 22, px = c.W - pw - (c.m ? 7 : 14), py = c.m ? 9 : 13, lw = c.m ? 46 : 58, lf = c.m ? 5.8 : 7;
+      function logo(lx, ly, hh) { return r(lx, ly, lw, hh, '#ff8fb8', 3) + t(lx + lw / 2, ly + hh / 2 + lf * 0.36, 'Silk &amp; Candle', lf, '#2a0820', { d: 1, a: 'middle', w: 600 }); }
+      s += halo(px, py, pw, ph, ph / 2) + r(px, py, pw, ph, CARD, ph / 2) + logo(px + (c.m ? 6 : 9), py + (c.m ? 3 : 4.5), ph - (c.m ? 6 : 9)) + (c.m ? '' : t(px + 73, py + 14.4, 'Presented by Silk &amp; Candle', 7.4, '#fff', { w: 600 })) + t(px + pw - (c.m ? 7 : 9), py + ph / 2 + 2.3, 'Ad', c.m ? 6 : 7, MUTE, { a: 'end' });
+      var cw = c.m ? 148 : 226, ch = c.m ? 91 : 122, cx = wx, cy = wy + (c.m ? 8 : 9), ih = c.m ? 42 : 58, q = c.m ? 7 : 10, iy = cy + (c.m ? 20 : 27);
+      s += card(cx, cy, cw, ch, 9) + logo(cx + q, cy + (c.m ? 5.5 : 7), c.m ? 10 : 14) + t(cx + cw - (c.m ? 19 : 25), cy + (c.m ? 13 : 17), 'Ad', c.m ? 6 : 7.5, MUTE, { a: 'end' }) + closeX(cx + cw - (c.m ? 10 : 13), cy + (c.m ? 10.5 : 14), c.m ? 4.5 : 6) + pic(cx + q, iy, cw - 2 * q, ih, 'shop', 'oil', 6);
+      s += t(cx + q, iy + ih + (c.m ? 20 : 25), 'Candles and linen', c.m ? 7.6 : 11, '#fff', { d: 1, w: 600 }) + btn(cx + cw - q - (c.m ? 50 : 76), iy + ih + (c.m ? 10 : 12), c.m ? 50 : 76, c.m ? 15 : 20, 'See the shop', c.m ? 6.4 : 8.5);
+      return s;
+    },
     midroll: function (c) {
       var q = watch(c, { at: 0.5, art: function (B) { return ad(B.x, B.y, B.w, B.h, 'nightcap', { label: 'Ad between scenes · 0:06', rx: c.m ? 0 : 5, lift: 14, plain: 1 }); } }), s = q.s;
       [0.25, 0.5, 0.78].forEach(function (f, i) { s += r(q.tx + q.tw * f - 1.5, q.by - 0.5, 3, 7.5, i === 1 ? '#9bdb4d' : '#fff', 1); });
