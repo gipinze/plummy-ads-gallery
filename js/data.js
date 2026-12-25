@@ -666,6 +666,27 @@ window.PLUMMY = {
    "scene": "dealcard"
   },
   {
+   "id": "download",
+   "name": "Download page card",
+   "market": "post-download offer",
+   "cat": "offers",
+   "status": "built",
+   "pitch": "After the visitor presses the site's own Download, one marked offer appears under \"Your download is starting\".",
+   "points": [
+    "The download is never delayed or hidden",
+    "Offers that read like a download, play or continue button are left out",
+    "It cannot be pressed in its first second, and never pushes a download button away"
+   ],
+   "buyers": [
+    "vod",
+    "toys",
+    "ai",
+    "dating"
+   ],
+   "price": "CPC / CPA",
+   "scene": "download"
+  },
+  {
    "id": "onphone",
    "name": "Open on your phone",
    "market": "QR code / cross-device",

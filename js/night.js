@@ -542,6 +542,14 @@
       else s += t(tx, y + 19, 'Ad · Red Key Films', 7, MUTE) + t(tx, y + 37, 'The late checkout', 15, '#fff', { d: 1, w: 600 }) + t(tx, y + 52, 'You are watching a 6 min clip. The full film is 32 min.', 8.5, CREAM) + t(tx, y + 69, '€9.99', 9.5, '#fff', { w: 600 }) + btn(x + w - 112, y + h - 28, 100, 19, 'See the full film', 8.5);
       return s + rest(c, c.m ? 268 : 404, 1);
     },
+    /* the site's own download step: its button, its message, then one marked offer */
+    download: function (c) {
+      var m = c.m, x = m ? 8 : 16, s = bar(c), A = AD.silk, y = m ? 34 : 46, tw = m ? 56 : 104, th = m ? 32 : 58, tx = x + tw + (m ? 8 : 14), pw = m ? 164 : 312, ph = m ? 92 : 176, py = m ? 138 : 168, by = m ? 78 : 118, bw = m ? 92 : 124, bh = m ? 19 : 24;
+      s += pic(x, y, tw, th, 'player', 'door', 5) + t(tx, y + (m ? 14 : 26), 'The late checkout', m ? 9.5 : 16, '#fff', { w: 600 }) + t(tx, y + (m ? 25 : 42), '9 min · HD', m ? 6.4 : 9, MUTE);
+      s += r(x, by, bw, bh, '#3a1c39', 5) + t(x + bw / 2, by + bh / 2 + (m ? 2.7 : 3.4), 'Download HD', m ? 7.6 : 9.5, CREAM, { a: 'middle', w: 600 }) + (m ? t(x, 114, 'Your download is starting', 8, '#fff', { w: 600 }) + t(x, 125, 'the-late-checkout-hd', 6.4, MUTE) : t(x + bw + 14, by + 10.5, 'Your download is starting', 10.5, '#fff', { w: 600 }) + t(x + bw + 14, by + 22, 'the-late-checkout-hd', 8, MUTE));
+      s += card(x, py, pw, ph + (m ? 32 : 46)) + pic(x + 5, py + 5, pw - 10, ph - 5, A.slot, A.art, 7) + tag(x + 10, py + 10, 'Advertisement', m ? 6 : 8) + t(x + 10, py + ph + (m ? 14 : 20), A.head, m ? 11 : 16, '#fff', { d: 1, w: 600 }) + t(x + 10, py + ph + (m ? 24 : 35), A.brand + ' · ' + A.sub, m ? 6.2 : 9, MUTE);
+      return s + (m ? rest(c, 276, 2) : side(46, 6));
+    },
     /* desktop: a deal card with its code open. Phone: the offer's own page, after the scan. The code is a real one: https://plummyads.com */
     onphone: function (c) {
       if (c.m) {
