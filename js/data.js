@@ -666,6 +666,28 @@ window.PLUMMY = {
    "scene": "dealcard"
   },
   {
+   "id": "onphone",
+   "name": "Open on your phone",
+   "market": "QR code / cross-device",
+   "cat": "offers",
+   "status": "built",
+   "pitch": "On a computer, a small link on the offer card, deal card or show reminder shows a QR code, so the visitor can open the offer on their own phone.",
+   "points": [
+    "The code shows only when the visitor asks for it, and a second press hides it",
+    "Made in the page: it holds the offer's link and nothing about the visitor",
+    "Not shown on phones and tablets, or while discreet mode covers the card"
+   ],
+   "buyers": [
+    "ai",
+    "dating",
+    "cam",
+    "vod",
+    "toys"
+   ],
+   "price": "As the card it is on",
+   "scene": "onphone"
+  },
+  {
    "id": "showreminder",
    "name": "Show reminder",
    "market": "cam schedule",
