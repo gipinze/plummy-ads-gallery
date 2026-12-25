@@ -530,6 +530,26 @@ window.PLUMMY = {
    "scene": "performer"
   },
   {
+   "id": "creator",
+   "name": "Creator spotlight",
+   "market": "creator promotion / booked day",
+   "cat": "offers",
+   "status": "built",
+   "pitch": "One creator books the day: a card in the video grid or on the home page with a picture, the name, one line and \"See their page\".",
+   "points": [
+    "Only creators whose age and consent the partner platform has verified",
+    "\"Creator of the day\" only for a one-day booking; never \"top\" or \"most popular\"",
+    "A character made with AI says so in the ad label"
+   ],
+   "buyers": [
+    "vod",
+    "cam",
+    "ai"
+   ],
+   "price": "Flat fee per day",
+   "scene": "creator"
+  },
+  {
    "id": "fullversion",
    "name": "Full version card",
    "market": "film promotion",

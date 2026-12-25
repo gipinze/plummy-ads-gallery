@@ -444,6 +444,17 @@
       return a.s + ad(x, gy, w, gh, 'key', { label: 'Ad · trailer', lift: 9, plain: 1 }) + r(x + 10, gy + gh - 8, w - 20, 2.5, '#fff', 1, 'fill-opacity=".3"') + r(x + 10, gy + gh - 8, (w - 20) * 0.45, 2.5, '#9bdb4d', 1) + rights(x + w - 5, gy + 4, 'Sound off', c.m ? 5 : 6.5);
     },
     thumbs: function (c) { var at = c.m ? { 3: 'club', 6: 'glasses' } : { 2: 'club', 9: 'glasses' }; return tiles(c, function (i, x, y, w, h) { return at[i] && tile(x, y, w, h, at[i]); }); },
+    /* one cell of the grid: the picture like its neighbours, then ad label, name, line and link; the rows under it start lower */
+    creator: function (c) {
+      var cols = c.m ? 2 : 4, x0 = c.m ? 8 : 16, gap = c.m ? 8 : 12, w = ((c.m ? 164 : 608) - gap * (cols - 1)) / cols, h = w * 0.5625, y1 = c.m ? 48 : 66, y2 = y1 + h + (c.m ? 22 : 26), at = c.m ? 0 : 1, x = x0 + at * (w + gap), s = bar(c) + pills(c), id = P + 'clip' + (uid++), i;
+      for (i = 0; i < cols; i++) s += thumb(x0 + i * (w + gap), y1, w, h, i) + (i === at ? '' : thumb(x0 + i * (w + gap), y2, w, h, i + cols));
+      s += rows(c, { y: y2 + h + (c.m ? 41 : 63) }) + halo(x, y2, w, h, 5) + '<clipPath id="' + id + '">' + r(x, y2, w, h, '#000', 5) + '</clipPath><g clip-path="url(#' + id + ')"><svg x="' + x + '" y="' + y2 + '" width="' + w + '" height="' + h + '" viewBox="0 31 100 56.25">' + pic(0, 0, 100, 100, 'performer', 'mirror') + '</svg></g>';
+      var ts = c.m ? 4.8 : 6.5, tw = ts * 9.9, ty = y2 + h - ts - (c.m ? 7 : 9); // the tag under the face, not on it
+      s += r(x + 4, ty, tw, ts + 4, '#12040f', (ts + 4) / 2, 'fill-opacity=".76"') + t(x + 4 + tw / 2, ty + ts + 0.6, 'Creator of the day', ts, '#fff', { a: 'middle', w: 600 });
+      var b = y2 + h, link = 'See their page', lf = c.m ? 6.8 : 9, ly = b + (c.m ? 32 : 51);
+      s += t(x, b + (c.m ? 8.5 : 11.5), 'Ad · Velvet Room', c.m ? 5.6 : 7, MUTE) + t(x, b + (c.m ? 20 : 26), 'Mara Vale', c.m ? 9.5 : 13, '#fff', { d: 1, w: 600 }) + (c.m ? '' : t(x, b + 37.5, 'New films every Friday night', 8, CREAM));
+      return s + '<text x="' + x + '" y="' + ly + '" font-size="' + lf + '" font-weight="600" fill="#ff8fb8" text-decoration="underline" style="font-family:Inter,Arial,sans-serif">' + link + '</text>';
+    },
     trailer: function (c) {
       return tiles(c, function (i, x, y, w, h) {
         if (i !== (c.m ? 2 : 5)) return;
