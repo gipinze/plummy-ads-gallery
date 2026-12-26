@@ -1156,6 +1156,25 @@ window.PLUMMY = {
    "scene": "shopscene"
   },
   {
+   "id": "shopphoto",
+   "name": "Shop the photo",
+   "market": "shoppable photo",
+   "cat": "shop",
+   "status": "built",
+   "pitch": "Two or three small dots on a photo of a set. A tap on one opens the product: picture, name, price and shop.",
+   "points": [
+    "Only photos the shop or the site has listed, never a dot on a face",
+    "No product loads before a tap; one tap hides the dots for the visit",
+    "Works in galleries that swap their photos; every price with the day it was read"
+   ],
+   "buyers": [
+    "toys",
+    "aff"
+   ],
+   "price": "CPA (sale)",
+   "scene": "shopphoto"
+  },
+  {
    "id": "giftfinder",
    "name": "Gift finder",
    "market": "shopping guide",

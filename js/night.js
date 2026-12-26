@@ -728,6 +728,25 @@
       for (var j = 0; j < n; j++) s += good(20 + j * 104, y + 15, 98, 68, j);
       return s + halo(16, y + 11, 420, 76, 8);
     },
+    /* a photo of a set, a still life on silk: three dots, the candle's product open */
+    shopphoto: function (c) {
+      var m = c.m, F0, pts, s = set(c, { art: function (F) {
+        F0 = F;
+        var k = m ? 1.5 : 2.1, id = P + 'sp', base = F.y + F.h * (m ? 0.86 : 0.88), at = function (fx, d) { return '<g transform="translate(' + (F.x + F.w * fx) + ' ' + (base - 22 * k) + ') scale(' + k + ')">' + '<ellipse cx="0" cy="22" rx="17" ry="3" fill="#1a0518" opacity=".55"/>' + d + '</g>'; };
+        pts = m ? [[0.2, 0.7], [0.5, 0.79], [0.81, 0.79]] : [[0.17, 0.72], [0.43, 0.8], [0.82, 0.8]];
+        return '<clipPath id="' + id + '">' + r(F.x, F.y, F.w, F.h, '#000', m ? 0 : 5) + '</clipPath><g clip-path="url(#' + id + ')"><g transform="translate(' + F.x + ' ' + F.y + ')">' + silk(F.w, F.h) + r(0, 0, F.w, F.h, '#12040f', 0, 'fill-opacity=".28"') + '</g>' +
+          at(pts[0][0], r(-9, -10, 18, 32, g('plum'), 5) + r(-4, -20, 8, 11, '#12040f', 2) + r(-5, 0, 10, 11, '#ffe9f1', 1.5, 'fill-opacity=".85"')) +
+          at(pts[1][0], c_(0, -8, 24, g('warm')) + r(-10, 0, 20, 22, '#ffe0ea', 3) + r(-10, 0, 20, 5, '#ffc9da', 3) + p('M0-18c4 6 4 9 0 13-4-4-4-7 0-13z', '#ffd28a')) +
+          at(pts[2][0], r(-15, -3, 30, 25, g('plum'), 2) + r(-17, -8, 34, 8, '#a02d8c', 2) + r(-2.5, -8, 5, 30, '#ffc27a') + p('M0-8c-4-9-13-8-11-2 1 3 7 3 11 2 4 1 10 1 11-2 2-6-7-7-11 2z', 'none', 'stroke="#ffc27a" stroke-width="2"')) + '</g>';
+      } }).s.replace('City lights', 'A slow evening');
+      pts.forEach(function (q, i) { var X = F0.x + F0.w * q[0], Y = F0.y + F0.h * q[1], z = m ? 5.5 : 7.5; s += c_(X, Y, z + 1.4, '#fff') + c_(X, Y, z, '#be123c') + (i === 1 ? '' : c_(X, Y, z * 0.42, '#fff')); });
+      var lx = F0.x + 6, ly = F0.y + 6, lw = m ? 86 : 122, lh = m ? 13 : 18;
+      s += r(lx, ly, lw, lh, '#111827', lh / 2, 'fill-opacity=".88"') + t(lx + (m ? 6 : 8), ly + lh * 0.67, 'Ad', m ? 5.5 : 7.5, MUTE) + t(lx + (m ? 16 : 22), ly + lh * 0.67, 'Shop the photo', m ? 6.5 : 9, '#fff', { w: 600 }) + p('M' + (lx + lw - (m ? 10 : 14)) + ' ' + (ly + lh * 0.35) + 'l' + lh * 0.3 + ' ' + lh * 0.3 + 'm0-' + lh * 0.3 + 'l-' + lh * 0.3 + ' ' + lh * 0.3, 'none', 'stroke="#fff" stroke-width="1.1"');
+      var w = m ? 132 : 172, h = m ? 60 : 74, x = F0.x + F0.w * 0.5 - w / 2 + (m ? 0 : 6), y = F0.y + (m ? 38 : 32), q = m ? 34 : 44, tx = x + q + (m ? 12 : 16);
+      s += r(x, y, w, h, '#fff', m ? 7 : 9) + t(x + 7, y + (m ? 9 : 11), 'Ad · Silk &amp; Candle', m ? 5.2 : 6.8, '#4b5563') + p('M' + (x + w - (m ? 11 : 14)) + ' ' + (y + (m ? 5 : 6)) + 'l5 5m0-5l-5 5', 'none', 'stroke="#111827" stroke-width="1.1"') +
+        goodPic(x + 7, y + (m ? 13 : 16), q, q, 1) + t(tx, y + (m ? 21 : 26), 'Slow candle', m ? 8 : 10.5, '#111827', { w: 600 }) + t(tx, y + (m ? 31 : 39), '€24', m ? 8 : 10.5, '#111827', { w: 700 }) + t(tx, y + (m ? 41 : 52), 'See it at the shop', m ? 6.4 : 8, '#111827', { w: 600, more: 'text-decoration="underline"' }) + t(x + 7, y + h - (m ? 5 : 5.5), 'Price from the shop, read on 22 Dec', m ? 5 : 6.2, '#4b5563');
+      return s;
+    },
     /* both questions answered: the answer line, three products with price and shop, the day the prices were read, "Start again" */
     giftfinder: function (c) {
       var gy = c.m ? 66 : 92, gh = c.m ? 212 : 206, a = article(c, { title: 'Gifts for a slow evening', by: 'Guides, 22 December', gap: [gy - 4, gh + 8] }), x = a.x, w = a.w, s = a.s + card(x, gy, w, gh), i, X, Y, tw = (w - 36) / 3;
