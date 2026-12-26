@@ -550,6 +550,27 @@
       s += card(x, py, pw, ph + (m ? 32 : 46)) + pic(x + 5, py + 5, pw - 10, ph - 5, A.slot, A.art, 7) + tag(x + 10, py + 10, 'Advertisement', m ? 6 : 8) + t(x + 10, py + ph + (m ? 14 : 20), A.head, m ? 11 : 16, '#fff', { d: 1, w: 600 }) + t(x + 10, py + ph + (m ? 24 : 35), A.brand + ' · ' + A.sub, m ? 6.2 : 9, MUTE);
       return s + (m ? rest(c, 276, 2) : side(46, 6));
     },
+    /* desktop: the demo being played, a sliding picture puzzle. Phone: the card before the tap */
+    gamedemo: function (c) {
+      var m = c.m, x = m ? 8 : 16, y = m ? 34 : 46, w = m ? 164 : 420, h = m ? 177 : 300, fx = x + (m ? 6 : 10), fy = y + (m ? 17 : 22), fw = w - (m ? 12 : 20), fh = m ? 100 : 208, ty = fy + fh;
+      var s = bar(c) + card(x, y, w, h) + t(fx, fy - (m ? 5.5 : 7.5), 'Ad · Night Latch Games', m ? 6 : 8, MUTE);
+      if (m) s += pic(fx, fy, fw, fh, 'game', 'key', 6) + r(fx + 14, fy + fh - 27, fw - 28, 18, '#12040f', 9, 'fill-opacity=".86" stroke="#ff8fb8" stroke-width=".8"') + p('M' + (fx + 25) + ' ' + (fy + fh - 21.5) + 'l6 3.6-6 3.6z', '#fff') + t(fx + fw / 2 + 6, fy + fh - 15.4, 'Try the game · 60 seconds', 7, '#fff', { a: 'middle', w: 600 });
+      else {
+        /* where each piece of the picture lies now: two pieces to go */
+        var at = [0, 1, 2, 3, 4, 8, 6, 5, null], tw = 84, th = 47.25, gx = fx + (fw - 3 * tw - 6) / 2, gy = fy + 25;
+        s += t(x + w - 36, fy - 7.5, '42 s', 8.5, CREAM, { a: 'end', w: 600 }) + p('M' + (x + w - 21) + ' ' + (fy - 14) + 'l7 7m0-7l-7 7', 'none', 'stroke="' + CREAM + '" stroke-width="1.5" stroke-linecap="round"');
+        s += r(fx, fy, fw, fh, '#160619', 6) + t(fx + fw / 2, fy + 16, 'Put the picture back to open the door', 9, CREAM, { a: 'middle', w: 600 }) + r(gx - 5, gy - 5, 3 * tw + 16, 3 * th + 16, '#2b122b', 6);
+        at.forEach(function (k, i) {
+          var X = gx + (i % 3) * (tw + 3), Y = gy + Math.floor(i / 3) * (th + 3);
+          if (k === null) s += r(X, Y, tw, th, '#12040f', 3);
+          else s += '<svg x="' + X + '" y="' + Y + '" width="' + tw + '" height="' + th + '" viewBox="' + (k % 3) * 160 / 3 + ' ' + Math.floor(k / 3) * 30 + ' ' + 160 / 3 + ' 30">' + ART.key() + '</svg>' + r(X, Y, tw, th, 'none', 3, 'stroke="#ff8fb8" stroke-opacity=".45" stroke-width=".8"');
+        });
+        s += t(fx + fw / 2, fy + fh - 8, '14 moves', 8, MUTE, { a: 'middle' });
+      }
+      s += t(fx, ty + (m ? 15 : 20), 'The Locked Suite', m ? 11.5 : 15, '#fff', { d: 1, w: 600 }) + t(fx, ty + (m ? 26 : 34), m ? 'One hotel, twelve rooms, one key.' : 'One hotel, twelve rooms, one key. A puzzle for grown-ups.', m ? 6.8 : 8.5, MUTE);
+      s += m ? btn(fx, ty + 34, fw, 17, 'See the full game', 7.5) : btn(fx, ty + 41, 112, 19, 'See the full game', 8.5);
+      return s + (m ? rest(c, 225, 1) : side(46, 6) + rest(c, 362, 2));
+    },
     /* desktop: a deal card with its code open. Phone: the offer's own page, after the scan. The code is a real one: https://plummyads.com */
     onphone: function (c) {
       if (c.m) {

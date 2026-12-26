@@ -53,6 +53,7 @@ window.PLUMMY = {
   "vod": "VOD and creators",
   "dating": "Dating",
   "ai": "AI companions",
+  "games": "Adult games",
   "aff": "Affiliates",
   "toys": "Toy brands",
   "site": "The site itself"
@@ -980,6 +981,24 @@ window.PLUMMY = {
    ],
    "price": "CPA (sign-up)",
    "scene": "aicompanion"
+  },
+  {
+   "id": "gamedemo",
+   "name": "Game demo",
+   "market": "playable ad",
+   "cat": "interactive",
+   "status": "built",
+   "pitch": "A tap plays up to a minute of a game right in the card, then the visitor can play again or see the full game.",
+   "points": [
+    "Nothing of the game loads before the tap, and the card never changes size",
+    "The game cannot open tabs, move the page or see which site it is on; it pauses when it leaves the screen",
+    "Only games whose maker states that every character is clearly an adult; no betting and no prizes"
+   ],
+   "buyers": [
+    "games"
+   ],
+   "price": "CPC, CPA",
+   "scene": "gamedemo"
   },
   {
    "id": "stories",
