@@ -963,6 +963,26 @@ window.PLUMMY = {
    "scene": "skin"
   },
   {
+   "id": "brandday",
+   "name": "Brand day",
+   "market": "page takeover / roadblock",
+   "cat": "display",
+   "status": "built",
+   "pitch": "For the days it booked, one brand has every ad place of ours on the page: the band, a thumbnail and the card by the player.",
+   "points": [
+    "All or nothing: if a picture or a place is missing, the usual ads run",
+    "It never adds an ad; every other ad of ours steps aside",
+    "Each place says \"Presented by\" the brand; the site's own page and player are not touched"
+   ],
+   "buyers": [
+    "vod",
+    "cam",
+    "toys"
+   ],
+   "price": "Flat fee per day",
+   "scene": "brandday"
+  },
+  {
    "id": "ask",
    "name": "Ask box",
    "market": "AI answer box",

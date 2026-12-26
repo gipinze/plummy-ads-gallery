@@ -288,7 +288,7 @@
   /* a sponsored tile in a grid or a row */
   function tile(x, y, w, h, key, o) {
     o = o || {}; var A = AD[key], m = w < 90;
-    return halo(x, y, w, h, 5) + pic(x, y, w, h, A.slot, A.art, 5) + tag(x + 4, y + 4, o.label || 'Ad', m ? 5 : 6) + (o.extra || '') + (o.title === false ? '' : ft(x, y + h + (m ? 8.5 : 11), o.head || A.head, m ? 6.8 : 8.5, CREAM, w, { w: 600 }) + (o.sub === false ? '' : ft(x, y + h + (m ? 16 : 21), A.brand, m ? 5.8 : 7.5, '#ff8fb8', w)));
+    return halo(x, y, w, h, 5) + pic(x, y, w, h, A.slot, A.art, 5) + tag(x + 4, y + 4, o.label || 'Ad', m ? 5 : 6) + (o.extra || '') + (o.title === false ? '' : ft(x, y + h + (m ? 8.5 : 11), o.head || A.head, m ? 6.8 : 8.5, CREAM, w, { w: 600 }) + (o.sub === false ? '' : ft(x, y + h + (m ? 16 : 21), o.by || A.brand, m ? 5.8 : 7.5, '#ff8fb8', w)));
   }
 
   /* ---- pages ---- */
@@ -563,6 +563,17 @@
         s += r(cx, cy, cw, ch, 'none', 6, 'stroke="#ff8fb8" stroke-opacity=".7"') + p('M' + ix + ' ' + (iy + 2) + 'h12v9.5h-12zM' + ix + ' ' + (iy + 4.8) + 'h12M' + (ix + 3) + ' ' + iy + 'v3M' + (ix + 9) + ' ' + iy + 'v3M' + (ix + 6) + ' ' + (iy + 6.2) + 'v4M' + (ix + 4) + ' ' + (iy + 8.2) + 'h4', 'none', 'stroke="' + CREAM + '" stroke-width="1" stroke-linecap="round"') + (m ? '' : t(ix + 17, cy + 16.6, 'Add to calendar', 8.5, CREAM, { w: 600 }));
       });
       return s + (m ? rest(c, y + h + 14, 1) : side(46, 6) + rest(c, y + h + 16, 2));
+    },
+    /* one brand in all three places: the band, the card by the player, one thumbnail of the grid */
+    brandday: function (c) {
+      var m = c.m, A = AD.key, x = m ? 8 : 16, w = m ? 164 : 608, y = m ? 31 : 40, h = m ? 24 : 38, lw = m ? 34 : 64, by = 'Presented by ' + A.brand, s = bar(c);
+      s += halo(x, y, w, h, 6) + r(x, y, w, h, CARD, 6) + r(x + 5, y + 5, lw, h - 10, '#ffc27a', 3) + t(x + 5 + lw / 2, y + h / 2 + (m ? 2.6 : 4.2), 'RED KEY', m ? 7 : 12, '#2a0820', { d: 1, a: 'middle', w: 600 });
+      s += m ? t(x + lw + 11, y + 14.4, by, 7, CREAM, { w: 600 }) + t(x + w - 6, y + 14.2, 'Ad', 6, MUTE, { a: 'end' })
+        : t(x + lw + 17, y + 17, 'Opening night', 13, '#fff', { d: 1, w: 600 }) + t(x + lw + 17, y + 29, by, 8.5, MUTE) + btn(x + w - 126, y + 9.5, 92, 19, A.cta, 8.8) + t(x + w - 10, y + 22, 'Ad', 8, MUTE, { a: 'end' });
+      var py = y + h + (m ? 8 : 12), pw = m ? 164 : 298, ph = m ? 84 : 168, ay = m ? py + ph + 8 : py, ax = m ? x : x + pw + 12, ah = m ? 88 : 168;
+      s += pic(x, py, pw, ph, 'player', 'door', 5) + r(x, py + ph - 14, pw, 14, '#0a0309', 0, 'fill-opacity=".5"') + r(x + 18, py + ph - 8, pw - 28, 2, '#fff', 1, 'fill-opacity=".3"') + r(x + 18, py + ph - 8, (pw - 28) * 0.3, 2, PINK, 1) + p('M' + (x + 7) + ' ' + (py + ph - 10.5) + 'l6 3.5-6 3.5z', '#fff');
+      s += ad(ax, ay, pw, ah, 'key', { head: 'Opening night', sub: by, cta: A.cta }) + (m ? t(ax + 10, ay + 29, by, 5.8, CREAM) : '');
+      return s + rows(c, { y: ay + ah + (m ? 10 : 16), tile: function (i, tx, ty, tw, th) { return i === (m ? 1 : 2) && tile(tx, ty, tw, th, 'key', { head: 'Some doors open late', by: by }); } });
     },
     /* desktop: the demo being played, a sliding picture puzzle. Phone: the card before the tap */
     gamedemo: function (c) {
