@@ -332,6 +332,24 @@ window.PLUMMY = {
    "scene": "reco"
   },
   {
+   "id": "studioshelf",
+   "name": "Studio shelf",
+   "market": "sponsored content row",
+   "cat": "grid",
+   "status": "built",
+   "pitch": "A row of the site's own videos from one studio, \"Presented by\" that studio, on the home page or under the player.",
+   "points": [
+    "4 to 6 videos that open on the site; only the last tile leaves it",
+    "Only videos the studio has listed; one the site has under another studio is left out",
+    "The visitor watches more of the site, and the site is paid for the row"
+   ],
+   "buyers": [
+    "vod"
+   ],
+   "price": "Flat fee per week or CPM",
+   "scene": "studioshelf"
+  },
+  {
    "id": "interscroller",
    "name": "Interscroller",
    "market": "parallax",

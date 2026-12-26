@@ -564,6 +564,15 @@
       });
       return s + (m ? rest(c, y + h + 14, 1) : side(46, 6) + rest(c, y + h + 16, 2));
     },
+    /* the home page: a row of the site's own videos from one studio, the last tile is the studio's. Phone: the row pushed to its end */
+    studioshelf: function (c) {
+      var m = c.m, by = 'Ad · Presented by Red Key Films', id = P + 'shelf', y = m ? 124 : 180, w = m ? 70 : 91, h = Math.round(w * 0.5625), gap = m ? 8 : 12, x0 = m ? 172 - 6 * w - 5 * gap : 16, ty = y + (m ? 16 : 20), last = x0 + 5 * (w + gap);
+      var s = bar(c) + pills(c) + rows(c, { y: m ? 48 : 66, skip: function (v) { return v > (m ? 60 : 80); } });
+      s += t(m ? 8 : 16, y + (m ? 8 : 10), by, m ? 7.5 : 10.5, CREAM, { w: 600 }) + '<clipPath id="' + id + '">' + r(m ? 8 : 0, ty - 4, m ? 172 : 640, h + 34, '#000') + '</clipPath><g clip-path="url(#' + id + ')">';
+      ['Room twelve', 'The night train', 'Rain on the glass', 'Two tickets', 'The late checkout'].forEach(function (n, i) { var x = x0 + i * (w + gap); s += thumb(x, ty, w, h, i + 1, false) + ft(x, ty + h + (m ? 9 : 12), n, m ? 7 : 8.5, CREAM, w, { w: 600 }); });
+      s += halo(last, ty, w, h, 5) + pic(last, ty, w, h, '', 'key', 5) + ft(last, ty + h + (m ? 9 : 12), 'More at Red Key Films', m ? 7 : 8.5, '#ff8fb8', w, { w: 600, more: 'text-decoration="underline"' }) + '</g>';
+      return s + rows(c, { y: ty + h + (m ? 24 : 34), tile: null });
+    },
     /* one brand in all three places: the band, the card by the player, one thumbnail of the grid */
     brandday: function (c) {
       var m = c.m, A = AD.key, x = m ? 8 : 16, w = m ? 164 : 608, y = m ? 31 : 40, h = m ? 24 : 38, lw = m ? 34 : 64, by = 'Presented by ' + A.brand, s = bar(c);
