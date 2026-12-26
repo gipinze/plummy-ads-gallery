@@ -728,6 +728,24 @@ window.PLUMMY = {
    "scene": "showreminder"
   },
   {
+   "id": "tonight",
+   "name": "Tonight's live",
+   "market": "cam schedule list",
+   "cat": "offers",
+   "status": "built",
+   "pitch": "Three to five live shows scheduled for this evening that fit the page, each in the visitor's own time and with \"Add to calendar\".",
+   "points": [
+    "Chosen by the page's category, never by who is visiting",
+    "Never says that anybody is live now; a show that has started leaves the list",
+    "A performer counts as seen only when their own line was on screen"
+   ],
+   "buyers": [
+    "cam"
+   ],
+   "price": "CPC, CPA",
+   "scene": "tonight"
+  },
+  {
    "id": "display",
    "name": "Display banners",
    "market": "IAB sizes",

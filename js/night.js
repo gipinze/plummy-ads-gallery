@@ -550,6 +550,20 @@
       s += card(x, py, pw, ph + (m ? 32 : 46)) + pic(x + 5, py + 5, pw - 10, ph - 5, A.slot, A.art, 7) + tag(x + 10, py + 10, 'Advertisement', m ? 6 : 8) + t(x + 10, py + ph + (m ? 14 : 20), A.head, m ? 11 : 16, '#fff', { d: 1, w: 600 }) + t(x + 10, py + ph + (m ? 24 : 35), A.brand + ' · ' + A.sub, m ? 6.2 : 9, MUTE);
       return s + (m ? rest(c, 276, 2) : side(46, 6));
     },
+    /* the evening's scheduled shows, the soonest first; the calendar button has its words on a wide card */
+    tonight: function (c) {
+      var m = c.m, x = m ? 8 : 16, y = m ? 34 : 46, w = m ? 164 : 420, top = m ? 36 : 48, rh = m ? 41 : 48, q = m ? 31 : 36, px = m ? 7 : 12;
+      var L = [['20:30', 'Mara Vale', 'Lights down', 'mirror'], ['21:00', 'Juno by Night', 'Late-night talk', 'moon'], ['22:15', 'The Velvet Hour', 'Slow jazz', 'headphones'], ['23:00', 'Madame Candle', 'Candlelight', 'oil'], ['Sat 00:30', 'Miss Midnight', 'After hours', 'glasses']], h = top + L.length * rh + (m ? 4 : 6);
+      var s = bar(c) + card(x, y, w, h) + t(x + px, y + (m ? 13 : 17), 'Ad · Velvet Room', m ? 6 : 8, MUTE) + t(x + px, y + (m ? 28 : 37), 'Live tonight', m ? 12.5 : 17, '#fff', { d: 1, w: 600 }) + t(x + px + (m ? 73 : 98), y + (m ? 28 : 37), '(your time)', m ? 6.8 : 9, MUTE);
+      L.forEach(function (l, i) {
+        var Y = y + top + i * rh, tx = x + px + q + (m ? 7 : 12), cx = x + w - px - (m ? 25 : 104), cw = m ? 25 : 104, ch = m ? 25 : 27, cy = Y + (rh - ch) / 2, ix = cx + (m ? 6.5 : 11), iy = cy + ch / 2 - 6;
+        s += r(x + px, Y, w - 2 * px, 0.8, LINE) + pic(x + px, Y + (rh - q) / 2, q, q, 'tonight' + i, l[3], 5);
+        s += m ? t(tx, Y + 13, l[0], 7.8, '#ff8fb8', { w: 600 }) + t(tx, Y + 23.5, l[1], 8.6, '#fff', { w: 600 }) + t(tx, Y + 32.5, l[2], 6.4, MUTE)
+          : t(tx, Y + rh / 2 + 4, l[0], 11.5, '#ff8fb8', { w: 600 }) + t(tx + 66, Y + rh / 2 - 1.5, l[1], 11.5, '#fff', { w: 600 }) + t(tx + 66, Y + rh / 2 + 11, l[2], 8.5, MUTE);
+        s += r(cx, cy, cw, ch, 'none', 6, 'stroke="#ff8fb8" stroke-opacity=".7"') + p('M' + ix + ' ' + (iy + 2) + 'h12v9.5h-12zM' + ix + ' ' + (iy + 4.8) + 'h12M' + (ix + 3) + ' ' + iy + 'v3M' + (ix + 9) + ' ' + iy + 'v3M' + (ix + 6) + ' ' + (iy + 6.2) + 'v4M' + (ix + 4) + ' ' + (iy + 8.2) + 'h4', 'none', 'stroke="' + CREAM + '" stroke-width="1" stroke-linecap="round"') + (m ? '' : t(ix + 17, cy + 16.6, 'Add to calendar', 8.5, CREAM, { w: 600 }));
+      });
+      return s + (m ? rest(c, y + h + 14, 1) : side(46, 6) + rest(c, y + h + 16, 2));
+    },
     /* desktop: the demo being played, a sliding picture puzzle. Phone: the card before the tap */
     gamedemo: function (c) {
       var m = c.m, x = m ? 8 : 16, y = m ? 34 : 46, w = m ? 164 : 420, h = m ? 177 : 300, fx = x + (m ? 6 : 10), fy = y + (m ? 17 : 22), fw = w - (m ? 12 : 20), fh = m ? 100 : 208, ty = fy + fh;
