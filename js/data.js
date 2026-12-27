@@ -1057,6 +1057,25 @@ window.PLUMMY = {
    "scene": "gamedemo"
   },
   {
+   "id": "voicesample",
+   "name": "Voice sample",
+   "market": "audio sample card",
+   "cat": "interactive",
+   "status": "built",
+   "pitch": "A slim card with a play button: \"Listen: 20 seconds\". A tap plays the start of a story, then the link to the brand.",
+   "points": [
+    "Never a sound without a tap",
+    "Stops when the visitor leaves the tab, scrolls past it or starts a video",
+    "A voice made with AI says so on the card"
+   ],
+   "buyers": [
+    "ai",
+    "vod"
+   ],
+   "price": "CPC, CPL",
+   "scene": "voicesample"
+  },
+  {
    "id": "stories",
    "name": "Creator stories",
    "market": "stories",

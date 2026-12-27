@@ -605,6 +605,16 @@
       s += m ? btn(fx, ty + 34, fw, 17, 'See the full game', 7.5) : btn(fx, ty + 41, 112, 19, 'See the full game', 8.5);
       return s + (m ? rest(c, 225, 1) : side(46, 6) + rest(c, 362, 2));
     },
+    /* desktop: the sample plays. Phone: it is over, the button plays it again and the link is there */
+    voicesample: function (c) {
+      var m = c.m, x = m ? 8 : 16, y = m ? 157 : 310, w = m ? 164 : 420, h = m ? 60 : 72, q = h - (m ? 14 : 16), px = x + (m ? 7 : 8), py = y + (m ? 7 : 8), cx = px + q / 2, cy = py + q / 2, k = m ? 13 : 16, tx = px + q + (m ? 8 : 14), end = x + w - (m ? 8 : 14);
+      var s = watch(c, { paused: true, at: 0.62, time: '4:51' }).s + card(x, y, w, h) + pic(px, py, q, q, '', 'moon', 8) + c_(cx, cy, k, '#12040f', 'fill-opacity=".86" stroke="#ff8fb8" stroke-width=".8"');
+      s += m ? p('M' + (cx - 3.6) + ' ' + (cy - 5.6) + 'l9.6 5.6-9.6 5.6z', '#fff') : r(cx - 5.5, cy - 6.5, 4, 13, '#fff', 1) + r(cx + 1.5, cy - 6.5, 4, 13, '#fff', 1);
+      s += t(tx, y + (m ? 14 : 19), 'Ad · Nightcap Stories', m ? 6 : 8, MUTE) + ft(tx, y + (m ? 26 : 37), 'The last train home', m ? 9.5 : 14, '#fff', end - tx, { d: 1, w: 600 });
+      if (m) s += btn(tx, y + 34, end - tx, 17, 'Hear more at Nightcap', 7);
+      else s += t(tx, y + 54, '0:12', 9, CREAM, { w: 600 }) + r(tx, y + 60, end - tx, 3, '#fff', 1.5, 'fill-opacity=".22"') + r(tx, y + 60, (end - tx) * 0.4, 3, PINK, 1.5);
+      return m ? s + rest(c, 228, 3) : s;
+    },
     /* desktop: a deal card with its code open. Phone: the offer's own page, after the scan. The code is a real one: https://plummyads.com */
     onphone: function (c) {
       if (c.m) {
