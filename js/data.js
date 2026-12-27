@@ -1133,6 +1133,24 @@ window.PLUMMY = {
    "scene": "discreet"
   },
   {
+   "id": "aboutad",
+   "name": "About this ad",
+   "market": "ad info and choice",
+   "cat": "interactive",
+   "status": "built",
+   "pitch": "A tap on the \"Ad\" label opens a small box: who pays, why the ad is here, and \"Show me fewer\" with six kinds of ads.",
+   "points": [
+    "A kind the visitor leaves out is left out of our own ad units, for 30 days",
+    "The choice stays in the visitor's browser: it is never sent or counted by kind",
+    "A report closes the ad at once and nothing on the page moves; ad-network banners are not covered, and the box says so"
+   ],
+   "buyers": [
+    "site"
+   ],
+   "price": "Free feature",
+   "scene": "aboutad"
+  },
+  {
    "id": "dco",
    "name": "Moment creatives",
    "market": "dynamic creative",

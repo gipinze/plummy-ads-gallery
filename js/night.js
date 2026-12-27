@@ -732,6 +732,33 @@
         return halo(x, y, w, h, 5) + '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"><g filter="' + g('soft') + '">' + pic(-8, -8, w + 16, h + 16, A.slot, A.art, 0) + '</g></svg>' + r(x, y, w, h, '#1a0614', 5, 'fill-opacity=".35"') + tag(x + 4, y + 4, 'Ad', c.m ? 5 : 6) + t(x + w / 2, y + h / 2 + 4, 'Tap to show', c.m ? 8 : 11, '#fff', { a: 'middle', w: 600 }) + ft(x, y + h + (c.m ? 8.5 : 11), A.brand, c.m ? 6.8 : 8.5, CREAM, w, { w: 600 });
       }) + (c.m ? r(110, 9, 38, 12, PINK, 6) + t(126, 17.3, 'Discreet', 5.8, '#fff', { a: 'middle', w: 600 }) + c_(142, 15, 3.6, '#fff') : r(530, 41, 94, 16, PINK, 8) + t(540, 52, 'Discreet mode', 8, '#fff', { w: 600 }) + c_(615, 49, 5.4, '#fff'));
     },
+    /* desktop: one kind left out. Phone: two, and the report buttons under them */
+    aboutad: function (c) {
+      var m = c.m, w = m ? 164 : 336, h = m ? 204 : 284, x = (c.W - w) / 2, y = m ? 112 : 58, k = m ? 11 : 18, f = m ? 6.6 : 9, end = x + w - k, on = m ? [0, 1] : [0];
+      var s = tiles(c, function (i, tx, ty, tw, th) { return i === (m ? 1 : 4) ? tile(tx, ty, tw, th, 'glasses') : undefined; }) + veil(c) + card(x, y, w, h, 14);
+      s += t(x + k, y + (m ? 20 : 28), 'About this ad', m ? 11.5 : 17, '#fff', { d: 1, w: 600 }) + closeX(end - 5, y + (m ? 16 : 22), m ? 5.5 : 7);
+      y += m ? 34 : 48;
+      s += t(x + k, y, 'Advertiser: Two Glasses', f, CREAM, { w: 600 }) + t(x + k, y + f * 1.6, 'Paid by: Night Owl Media', f, CREAM);
+      y += f * 3.4;
+      s += t(x + k, y, 'Here because of this page, your country and device.', m ? 5.4 : f, MUTE) + t(x + k, y + f * 1.5, 'Not because of what you watched before.', m ? 5.4 : f, MUTE);
+      y += m ? 26 : 34;
+      s += t(x + k, y, 'Show me fewer', m ? 8 : 11, '#fff', { w: 600 }); y += m ? 6 : 9;
+      var px = x + k, ph = m ? 15 : 21, pf = m ? 6.2 : 8.8;
+      ['Live cams', 'Dating', 'AI companions', 'Games', 'Shops', 'Films and creators'].forEach(function (n, i) {
+        var pw = wid(n, pf) + (m ? 12 : 20);
+        if (px + pw > end) { px = x + k; y += ph + (m ? 4 : 6); }
+        s += btn(px, y, pw, ph, n, pf, on.indexOf(i) < 0); px += pw + (m ? 4 : 6);
+      });
+      y += ph + (m ? 11 : 16);
+      s += ft(x + k, y, 'Kept only in this browser, for 30 days, never sent', m ? 5.8 : 8, MUTE, end - x - k);
+      y += m ? 17 : 26;
+      s += t(x + k, y, 'Report this ad', m ? 8 : 11, '#fff', { w: 600 }); y += m ? 6 : 9;
+      ['Misleading or a scam', 'Offensive', 'It covers the page', 'It plays sound by itself'].forEach(function (n, i) {
+        var bw = (end - x - k - (m ? 4 : 8)) / 2;
+        s += btn(x + k + (i % 2) * (bw + (m ? 4 : 8)), y + Math.floor(i / 2) * (ph + (m ? 4 : 6)), bw, ph, n, m ? 5.4 : 8.8, true);
+      });
+      return s;
+    },
     dco: function (c) {
       var x = c.m ? 8 : 452, y = c.m ? 158 : 44, w = c.m ? 164 : 172, h = c.m ? 122 : 158, s = watch(c, { side: false }).s + ad(x, y, w, h, 'glasses', { head: 'Berlin, 23:40', sub: 'The bars are full. So are we.', plain: 1 });
       y += h + 14; s += t(x, y, 'Why this one', 7.5, MUTE); var cx = x;
