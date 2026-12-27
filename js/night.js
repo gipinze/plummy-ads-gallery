@@ -56,11 +56,11 @@
   }
   var ART = {
     /* a door ajar, pink light on the floor */
-    door: function () {
+    door: function (W, H, narrow) {
       return r(0, 0, 160, 90, g('room')) + '<ellipse cx="88" cy="46" rx="62" ry="50" fill="' + g('glow') + '"/>' +
         p('M80 72L98 72L138 90L58 90Z', g('spill')) + r(80, 12, 18, 60, g('gap')) + p('M80 12L56 6V80L80 72Z', g('leaf')) + c_(75, 44, 1.6, '#ffc27a') +
         r(52, 71.5, 28, 0.8, '#ff5c9d', 0, 'opacity=".35"') + r(98, 71.5, 62, 0.8, '#ff5c9d', 0, 'opacity=".25"') + r(98.5, 10, 1.4, 62, '#5d2058') +
-        neon(p('M114 30c-3-5-10-3-10 2.5 0 5 6 8 10 11.5 4-3.5 10-6.5 10-11.5 0-5.5-7-7.5-10-2.5z', 'none', 'stroke="#ff8fb8" stroke-width="1.6"'));
+        (narrow ? '' : neon(p('M114 30c-3-5-10-3-10 2.5 0 5 6 8 10 11.5 4-3.5 10-6.5 10-11.5 0-5.5-7-7.5-10-2.5z', 'none', 'stroke="#ff8fb8" stroke-width="1.6"')));
     },
     /* velvet curtain and a neon sign */
     curtain: function (W, H) {
@@ -127,7 +127,7 @@
     var id = P + 'clip' + (uid++), R = w / h, sq = /^(mirror|moon|oil)$/.test(art) || (art === 'headphones' && R > 0.7 && R < 1.4), tall = R < 0.8 && /^(curtain|headphones)$/.test(art);
     var W = sq ? 100 : tall ? 90 : 160, H = sq ? 100 : tall ? 160 : 90, vb = '0 0 ' + W + ' ' + H, par = (slot === 'slider' || (art === 'window' && !PIC[slot]) ? 'xMax' : 'xMid') + (PIC[slot] && /^(portrait|dating|trailer)$/.test(slot) ? 'YMin' : 'YMid') + ' slice';
     var inner = PIC[slot] ? '<image href="' + PIC[slot] + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" preserveAspectRatio="' + par + '"/>'
-      : '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" viewBox="' + vb + '" preserveAspectRatio="' + par + '">' + ART[art](W, H) + '</svg>';
+      : '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" viewBox="' + vb + '" preserveAspectRatio="' + par + '">' + ART[art](W, H, R < 0.8) + '</svg>';
     return '<clipPath id="' + id + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '"/></clipPath><g clip-path="url(#' + id + ')" data-slot="' + slot + '">' + inner + '</g>';
   }
 
@@ -535,6 +535,20 @@
       return s + t(452, 264, 'Picked for this scene', 7.5, MUTE) + side(274, 3) + rest(c, 314, 1);
     },
     /* the cover left; label, title, both lengths, price and button right, as the unit draws it */
+    episode: function (c) {
+      var m = c.m, w = m ? 150 : 196, x = m ? 15 : 412, y = m ? 62 : 42, k = m ? 7 : 8, pw = w - 2 * k, px = x + k, py = y + (m ? 17 : 19), ph = m ? 228 : 290, cx = px + pw / 2, h = ph + (m ? 47 : 51), f = m ? 6.8 : 10, lh = m ? 9 : 14;
+      var s = bar(c) + t(m ? 10 : 24, m ? 42 : 66, 'The night train', m ? 13 : 22, CREAM, { d: 1, w: 600 }) + (m ? '' : t(24, 82, 'Chapter 3', 9, '#ff8fb8'));
+      (m ? ['The corridor was empty when the lights'] : ['The corridor was empty when the lights went low. She found the last', 'cabin by the sound of a record, and a thin line of gold under the', 'door. “You are late,” said the voice inside. She smiled, and', 'knocked anyway.', '', 'Rain ran sideways down the window. He poured two glasses and', 'left one on the sill, where the city lights could get at it. “Next', 'stop is an hour away,” he said.', '', 'She sat down to hear the story, and let the coffee go cold.', 'Outside, the stations went by unread.', '', 'The record ended. Neither of them got up to turn it over, and', 'for a while there was only the sound of the rails.', '', '“Tell me the rest,” she said.']).forEach(function (l, i) { s += t(m ? 10 : 24, (m ? 54 : 106) + i * lh, l, m ? f : 11, '#dcc0d2', { more: 'opacity=".9"' }); });
+      s += card(x, y, w, h, 12) + t(px, y + (m ? 11.5 : 13), 'Ad · Red Key Films', m ? 6 : 7.5, MUTE) + pic(px, py, pw, ph, '', 'door', 7);
+      if (m) s += tag(px + 6, py + 6, 'Episode 1 of 8', 6) + r(cx - 36, py + 86, 72, 30, '#12040f', 15, 'fill-opacity=".86" stroke="#ff8fb8" stroke-width=".8"') + p('M' + (cx - 25) + ' ' + (py + 95.5) + 'l9 5.5-9 5.5z', '#fff') + t(cx - 9, py + 99.5, 'Play', 9, '#fff', { w: 600 }) + t(cx - 9, py + 108.5, '45 seconds', 6, CREAM);
+      else {
+        var sx = px + pw - 17, sy = py + 17, b = py + ph;
+        s += c_(sx, sy, 11, '#12040f', 'fill-opacity=".8"') + p('M' + (sx - 6) + ' ' + (sy - 2.2) + 'h3l4-3.6v11.6l-4-3.6h-3z', '#fff') + p('M' + (sx + 3) + ' ' + (sy - 3) + 'c2 1.8 2 4.2 0 6', 'none', 'stroke="#fff" stroke-width="1.3" stroke-linecap="round"');
+        s += tag(px + 7, b - 25, '0:18 / 0:45', 7) + r(px, b - 3, pw, 3, '#fff', 0, 'fill-opacity=".3"') + r(px, b - 3, pw * 0.4, 3, PINK, 0);
+      }
+      s += t(px, py + ph + (m ? 13 : 15), 'Room 12', m ? 10 : 13, '#fff', { d: 1, w: 600 }) + t(px, py + ph + (m ? 23 : 27), 'A series in 8 short episodes', m ? 6.2 : 8, MUTE);
+      return s;
+    },
     fullversion: function (c) {
       var s = watch(c, { name: 'The late checkout, scene 1', time: '6:00' }).s, x = c.m ? 8 : 16, y = c.m ? 156 : 308, w = c.m ? 164 : 420, h = c.m ? 98 : 84, pw = c.m ? 46 : 48, tx = x + pw + (c.m ? 18 : 22);
       s += card(x, y, w, h) + pic(x + 9, y + 9, pw, c.m ? 69 : 66, 'trailer', 'key', 5);

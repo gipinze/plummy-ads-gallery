@@ -587,6 +587,25 @@ window.PLUMMY = {
    "scene": "fullversion"
   },
   {
+   "id": "episode",
+   "name": "Episode card",
+   "market": "vertical series promotion",
+   "cat": "offers",
+   "status": "built",
+   "pitch": "A tap plays one short, tall episode of a series right in the card. At the end: \"Watch again\" or the next episode at the brand.",
+   "points": [
+    "Nothing of the film loads before the tap, and the card never changes size",
+    "Stops when the visitor scrolls past it, leaves the tab or starts a video; one episode, never the next by itself",
+    "Only series whose maker states that the whole cast is adult; a series made with AI says so on the card"
+   ],
+   "buyers": [
+    "vod",
+    "ai"
+   ],
+   "price": "CPV, CPC",
+   "scene": "episode"
+  },
+  {
    "id": "nearby",
    "name": "Honest nearby card",
    "market": "dating offer",
