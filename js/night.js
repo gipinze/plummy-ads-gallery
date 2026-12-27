@@ -535,6 +535,14 @@
       return s + t(452, 264, 'Picked for this scene', 7.5, MUTE) + side(274, 3) + rest(c, 314, 1);
     },
     /* the cover left; label, title, both lengths, price and button right, as the unit draws it */
+    premiere: function (c) {
+      var m = c.m, out = m, x = m ? 8 : 16, y = m ? 156 : 306, w = m ? 164 : 420, h = m ? 104 : 88, pw = m ? 54 : 50, ph = m ? 81 : 72, tx = x + pw + (m ? 17 : 22), end = x + w - (m ? 8 : 14);
+      var s = watch(c, { name: 'The late checkout', time: '8:05' }).s + card(x, y, w, h) + pic(x + 8, y + (m ? 11 : 8), pw, ph, '', 'glasses', 5);
+      s += t(tx, y + (m ? 17 : 17), 'Ad · Red Key Films', m ? 5.5 : 7, MUTE) + t(tx, y + (m ? 29 : 30), out ? 'New film · Out now' : 'New film · Out on 14 February', m ? 6.8 : 9, '#ff8fb8', { w: 600 }) + ft(tx, y + (m ? 43 : 47), 'The Night Ferry', m ? 11 : 15, '#fff', end - tx, { d: 1, w: 600 });
+      if (m) s += t(tx, y + 54, 'The last boat of the', 6.2, CREAM) + t(tx, y + 62, 'season, and who took it.', 6.2, CREAM) + btn(tx, y + 72, end - tx, 18, 'See the film', 7.5);
+      else s += t(tx, y + 60, 'The last boat of the season, and who took it.', 8, CREAM) + btn(tx, y + 66, 84, 16, 'Add to calendar', 7.5) + btn(tx + 92, y + 66, 78, 16, 'See the trailer', 7.5, true);
+      return s + rest(c, m ? 274 : 404, 2);
+    },
     episode: function (c) {
       var m = c.m, w = m ? 150 : 196, x = m ? 15 : 412, y = m ? 62 : 42, k = m ? 7 : 8, pw = w - 2 * k, px = x + k, py = y + (m ? 17 : 19), ph = m ? 228 : 290, cx = px + pw / 2, h = ph + (m ? 47 : 51), f = m ? 6.8 : 10, lh = m ? 9 : 14;
       var s = bar(c) + t(m ? 10 : 24, m ? 42 : 66, 'The night train', m ? 13 : 22, CREAM, { d: 1, w: 600 }) + (m ? '' : t(24, 82, 'Chapter 3', 9, '#ff8fb8'));

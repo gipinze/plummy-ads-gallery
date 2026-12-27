@@ -606,6 +606,24 @@ window.PLUMMY = {
    "scene": "episode"
   },
   {
+   "id": "premiere",
+   "name": "Premiere card",
+   "market": "film release promotion",
+   "cat": "offers",
+   "status": "built",
+   "pitch": "A new film with its release day, \"Add to calendar\" and the trailer. From that day on, for two weeks: \"Out now\" and \"See the film\".",
+   "points": [
+    "The date is the studio's own; no countdown and never \"Out now\" a day early",
+    "The calendar entry's title names neither the film nor the studio, as calendars are shared",
+    "Fits the page's category, or takes one tile of the video grid; works best with a brand day"
+   ],
+   "buyers": [
+    "vod"
+   ],
+   "price": "Flat fee per release, CPC",
+   "scene": "premiere"
+  },
+  {
    "id": "nearby",
    "name": "Honest nearby card",
    "market": "dating offer",
