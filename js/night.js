@@ -535,6 +535,11 @@
       return s + t(452, 264, 'Picked for this scene', 7.5, MUTE) + side(274, 3) + rest(c, 314, 1);
     },
     /* the cover left; label, title, both lengths, price and button right, as the unit draws it */
+    house: function (c) {
+      if (c.m) return tiles(c) + r(0, 322, 180, 48, '#12040f') + card(8, 328, 164, 36) + t(16, 343, 'Our newsletter', 9, '#fff', { d: 1, w: 600 }) + t(16, 355, 'New films, every Friday.', 6, CREAM) + btn(112, 337, 42, 18, 'Join', 7.5) + t(164, 338, '×', 9, MUTE, { a: 'middle' });
+      var s = watch(c, { name: 'One more song', time: '9:40' }).s + card(16, 306, 420, 88) + pic(24, 314, 112, 72, '', 'door', 6);
+      return s + ft(152, 338, 'Go premium', 17, '#fff', 160, { d: 1, w: 600 }) + t(152, 356, 'No ads, full quality.', 8.5, CREAM) + t(152, 369, 'Every film from its first day.', 8.5, CREAM) + btn(326, 338, 94, 24, 'See the plans', 8.5) + rest(c, 404, 2);
+    },
     premiere: function (c) {
       var m = c.m, out = m, x = m ? 8 : 16, y = m ? 156 : 306, w = m ? 164 : 420, h = m ? 104 : 88, pw = m ? 54 : 50, ph = m ? 81 : 72, tx = x + pw + (m ? 17 : 22), end = x + w - (m ? 8 : 14);
       var s = watch(c, { name: 'The late checkout', time: '8:05' }).s + card(x, y, w, h) + pic(x + 8, y + (m ? 11 : 8), pw, ph, '', 'glasses', 5);

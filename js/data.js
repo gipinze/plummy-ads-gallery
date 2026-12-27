@@ -1038,6 +1038,24 @@ window.PLUMMY = {
    "scene": "brandday"
   },
   {
+   "id": "house",
+   "name": "Site's own message",
+   "market": "house ad",
+   "cat": "display",
+   "status": "built",
+   "pitch": "When no offer comes for a place, the site fills it with a line of its own: \"Go premium\", \"Our newsletter\".",
+   "points": [
+    "Always tried last, so it never takes the place of a paid ad",
+    "No ad label for the site's own service; the label comes back when it links elsewhere, such as an app store",
+    "Up to 5 messages, one at a time on a page, and never counted as an ad view"
+   ],
+   "buyers": [
+    "site"
+   ],
+   "price": "No ad income: it fills places that would stay empty",
+   "scene": "house"
+  },
+  {
    "id": "ask",
    "name": "Ask box",
    "market": "AI answer box",
