@@ -1056,6 +1056,27 @@ window.PLUMMY = {
    "scene": "house"
   },
   {
+   "id": "zonefill",
+   "name": "Empty-zone fill",
+   "market": "backfill, passback",
+   "cat": "display",
+   "status": "built",
+   "pitch": "Another network leaves an ad space on the page empty. Our ad takes the space, and leaves if the network fills it after all.",
+   "points": [
+    "Only in the spaces the site names, two per page unless the site says otherwise",
+    "Nothing on the page moves, and the site's own ad space is not altered",
+    "First it only counts how often each space stays empty; filling is switched on after that"
+   ],
+   "buyers": [
+    "cam",
+    "dating",
+    "ai",
+    "vod"
+   ],
+   "price": "CPM or CPC, as the ad that fills it",
+   "scene": "zonefill"
+  },
+  {
    "id": "ask",
    "name": "Ask box",
    "market": "AI answer box",

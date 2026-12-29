@@ -540,6 +540,13 @@
       var s = watch(c, { name: 'One more song', time: '9:40' }).s + card(16, 306, 420, 88) + pic(24, 314, 112, 72, '', 'door', 6);
       return s + ft(152, 338, 'Go premium', 17, '#fff', 160, { d: 1, w: 600 }) + t(152, 356, 'No ads, full quality.', 8.5, CREAM) + t(152, 369, 'Every film from its first day.', 8.5, CREAM) + btn(326, 338, 94, 24, 'See the plans', 8.5) + rest(c, 404, 2);
     },
+    /* one ad space of the site, before and after: left empty by its network, then with our ad over it */
+    zonefill: function (c) {
+      function gap(x, y, w, h) { return r(x, y, w, h, '#170a17', 4, 'stroke="#6b3a63" stroke-dasharray="4 3"') + t(x + w / 2, y + h / 2 - 1, 'Ad space', c.m ? 8 : 10, MUTE, { a: 'middle', w: 600 }) + t(x + w / 2, y + h / 2 + (c.m ? 9 : 12), 'left empty by its network', c.m ? 6 : 7.5, MUTE, { a: 'middle' }); }
+      function word(x, y, s) { return t(x, y, s, c.m ? 7.5 : 9, CREAM, { w: 600 }); }
+      if (c.m) return watch(c).s + word(24, 164, 'Before') + gap(24, 169, 132, 62) + word(24, 245, 'After') + ad(24, 250, 132, 110, 'glasses', { plain: 1, rx: 4 });
+      return watch(c, { side: false }).s + word(452, 54, 'Before') + gap(452, 60, 172, 143) + word(452, 222, 'After') + ad(452, 228, 172, 143, 'glasses', { plain: 1, rx: 4 }) + rest(c, 314, 1);
+    },
     premiere: function (c) {
       var m = c.m, out = m, x = m ? 8 : 16, y = m ? 156 : 306, w = m ? 164 : 420, h = m ? 104 : 88, pw = m ? 54 : 50, ph = m ? 81 : 72, tx = x + pw + (m ? 17 : 22), end = x + w - (m ? 8 : 14);
       var s = watch(c, { name: 'The late checkout', time: '8:05' }).s + card(x, y, w, h) + pic(x + 8, y + (m ? 11 : 8), pw, ph, '', 'glasses', 5);
