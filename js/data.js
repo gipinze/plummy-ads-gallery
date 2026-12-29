@@ -491,6 +491,28 @@ window.PLUMMY = {
    "scene": "photoviewer"
   },
   {
+   "id": "endpage",
+   "name": "End-of-page card",
+   "market": "pagination ad",
+   "cat": "grid",
+   "status": "built",
+   "pitch": "Under the page numbers of a video grid: one ad and a large \"Next page\" button.",
+   "points": [
+    "Shown when a visitor has finished the page and is choosing where to go next",
+    "The button opens the site's own next page, and the page numbers never move",
+    "The ad and the button are kept apart, and the first second takes no press, against wrong taps",
+    "When no ad comes, nothing is added to the page"
+   ],
+   "buyers": [
+    "cam",
+    "dating",
+    "ai",
+    "vod"
+   ],
+   "price": "CPM or CPC, as the ad that fills it",
+   "scene": "endpage"
+  },
+  {
    "id": "pick",
    "name": "Pick",
    "market": "context-matched offer slot",

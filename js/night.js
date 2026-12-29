@@ -547,6 +547,15 @@
       if (c.m) return watch(c).s + word(24, 164, 'Before') + gap(24, 169, 132, 62) + word(24, 245, 'After') + ad(24, 250, 132, 110, 'glasses', { plain: 1, rx: 4 });
       return watch(c, { side: false }).s + word(452, 54, 'Before') + gap(452, 60, 172, 143) + word(452, 222, 'After') + ad(452, 228, 172, 143, 'glasses', { plain: 1, rx: 4 }) + rest(c, 314, 1);
     },
+    /* the end of a grid page: the site's page numbers, then our ad and the big button to the next page */
+    endpage: function (c) {
+      var m = c.m, end = m ? 180 : 270, q = m ? 13 : 18, gap = m ? 4 : 6, n = ['1', '2', '3', '4', '5', '›'], x = (c.W - n.length * q - (n.length - 1) * gap) / 2, y = m ? 184 : 280;
+      var s = bar(c) + pills(c) + rows(c, { y: m ? 48 : 66, skip: function (top) { return top > end - 30; } });
+      n.forEach(function (k, i) { var on = i === 1, px = x + i * (q + gap); s += r(px, y, q, q, on ? PINK : '#2b122b', 4) + t(px + q / 2, y + q / 2 + (m ? 2.4 : 3), k, m ? 7 : 9, on ? '#fff' : MUTE, { a: 'middle', w: 600 }); });
+      s += m ? ad(8, 210, 164, 82, 'key', { plain: 1 }) + btn(30, 310, 120, 20, 'Next page ›', 9) : ad(72, 314, 344, 62, 'key', { plain: 1 }) + btn(440, 328, 128, 34, 'Next page ›', 13);
+      [0, 1, 2, 3].forEach(function (i) { s += r((m ? 20 : 170) + i * (m ? 37 : 80), m ? 352 : 389, m ? 28 : 60, 3, '#331a31', 1.5); });
+      return s;
+    },
     premiere: function (c) {
       var m = c.m, out = m, x = m ? 8 : 16, y = m ? 156 : 306, w = m ? 164 : 420, h = m ? 104 : 88, pw = m ? 54 : 50, ph = m ? 81 : 72, tx = x + pw + (m ? 17 : 22), end = x + w - (m ? 8 : 14);
       var s = watch(c, { name: 'The late checkout', time: '8:05' }).s + card(x, y, w, h) + pic(x + 8, y + (m ? 11 : 8), pw, ph, '', 'glasses', 5);
