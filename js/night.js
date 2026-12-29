@@ -837,6 +837,19 @@
       return s;
     },
     /* both questions answered: the answer line, three products with price and shop, the day the prices were read, "Start again" */
+    /* a shop's product video beside the player: playing on the desktop, waiting for its tap on the phone */
+    productclip: function (c) {
+      var m = c.m, w = m ? 128 : 172, x = m ? 26 : 452, y = m ? 156 : 44, k = 8, q = w - 2 * k, px = x + k, py = y + (m ? 15 : 19), b = py + q, cx = px + q / 2, h = q + (m ? 63 : 78);
+      var s = watch(c, { side: false }).s + card(x, y, w, h, 12) + t(px, y + (m ? 10.5 : 13), 'Ad · Silk &amp; Candle', m ? 5.8 : 7.5, MUTE) + pic(px, py, q, q, '', 'oil', 7);
+      if (m) s += r(cx - 34, py + 42, 68, 28, '#12040f', 14, 'fill-opacity=".86" stroke="#ff8fb8" stroke-width=".8"') + p('M' + (cx - 24) + ' ' + (py + 51) + 'l8.5 5-8.5 5z', '#fff') + t(cx - 9, py + 54.5, 'Play', 8.5, '#fff', { w: 600 }) + t(cx - 9, py + 63, '20 seconds', 5.8, CREAM);
+      else {
+        var sx = px + q - 17, sy = py + 17;
+        s += c_(sx, sy, 11, '#12040f', 'fill-opacity=".8"') + p('M' + (sx - 7.6) + ' ' + (sy - 2.2) + 'h3l4-3.6v11.6l-4-3.6h-3z', '#fff') + p('M' + (sx + 1.6) + ' ' + (sy - 2.6) + 'l5 5m0-5l-5 5', 'none', 'stroke="#fff" stroke-width="1.3" stroke-linecap="round"');
+        s += tag(px + 7, b - 20, '0:12', 7) + r(px, b - 3, q, 3, '#fff', 0, 'fill-opacity=".3"') + r(px, b - 3, q * 0.4, 3, PINK, 0);
+      }
+      s += t(px, b + (m ? 12 : 16), 'Warming oil and candle', m ? 8.5 : 11.5, '#fff', { d: 1, w: 600 }) + t(px, b + (m ? 23 : 30), '€29', m ? 8 : 10.5, '#ff8fb8', { w: 600 }) + t(px + (m ? 17 : 23), b + (m ? 23 : 30), 'price read on 22 Dec', m ? 5.8 : 7.5, MUTE) + btn(px, b + (m ? 28 : 37), q, m ? 14 : 18, 'See it at Silk &amp; Candle', m ? 6.5 : 8.5);
+      return s + (m ? rest(c, 342, 2) : side(296, 2) + rest(c, 312, 1));
+    },
     giftfinder: function (c) {
       var gy = c.m ? 66 : 92, gh = c.m ? 212 : 206, a = article(c, { title: 'Gifts for a slow evening', by: 'Guides, 22 December', gap: [gy - 4, gh + 8] }), x = a.x, w = a.w, s = a.s + card(x, gy, w, gh), i, X, Y, tw = (w - 36) / 3;
       s += t(x + 10, gy + 13, 'Advertisement', c.m ? 5.5 : 7, MUTE) + t(x + 10, gy + (c.m ? 27 : 31), 'Find a gift', c.m ? 12 : 16, '#fff', { d: 1, w: 600 }) + t(x + 10, gy + (c.m ? 39 : 46), 'For us · Up to €50', c.m ? 7.5 : 9.5, '#ff8fb8', { w: 600 });

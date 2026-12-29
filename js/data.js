@@ -1328,6 +1328,25 @@ window.PLUMMY = {
    "scene": "shopphoto"
   },
   {
+   "id": "productclip",
+   "name": "Product clip",
+   "market": "shoppable video",
+   "cat": "shop",
+   "status": "built",
+   "pitch": "A tap plays a shop's short product video right in the card, with the price and a link to the shop under it.",
+   "points": [
+    "Nothing of the video loads before the tap; no sound until the visitor turns it on",
+    "A product that fits the page's category comes first; the price always with the day it was read",
+    "Only videos whose shop states that everybody in them is an adult, or that nobody is in them"
+   ],
+   "buyers": [
+    "toys",
+    "aff"
+   ],
+   "price": "CPC, CPA (sale)",
+   "scene": "productclip"
+  },
+  {
    "id": "giftfinder",
    "name": "Gift finder",
    "market": "shopping guide",
