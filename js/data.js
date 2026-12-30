@@ -1287,6 +1287,24 @@ window.PLUMMY = {
    "scene": "aboutad"
   },
   {
+   "id": "withoutads",
+   "name": "Visits without ads",
+   "market": "holdout test",
+   "cat": "interactive",
+   "status": "built",
+   "pitch": "A small random share of visits gets none of our ads, so the site can see in its own statistics whether the ads make people leave.",
+   "points": [
+    "The site picks the share, up to half of the visits; the page looks as if our units were never there",
+    "The page is told which group a visit is in; the site's own statistics do the counting",
+    "The group is drawn anew for each visit and says nothing about the visitor"
+   ],
+   "buyers": [
+    "site"
+   ],
+   "price": "Free feature",
+   "scene": "withoutads"
+  },
+  {
    "id": "dco",
    "name": "Moment creatives",
    "market": "dynamic creative",

@@ -823,6 +823,24 @@
       });
       return s;
     },
+    /* the same page in two visits: with a sponsored thumbnail and a band, and with neither; the site's videos close the places */
+    withoutads: function (c) {
+      var m = c.m, w = m ? 164 : 296, h = m ? 146 : 318, cols = m ? 2 : 3, gap = m ? 8 : 10, k = m ? 6 : 10, tw = (w - 2 * k - (cols - 1) * gap) / cols, th = tw * 0.56, step = th + (m ? 18 : 22), top = m ? 14 : 22, s = r(0, 0, c.W, c.H, g('page'));
+      function page(x, y, ads) {
+        var q = r(0, 0, w, h, CARD) + r(0, 0, w, top, '#2b122b') + t(k, top * 0.7, 'afterdark', m ? 7.5 : 11, CREAM, { d: 1, w: 600 }), py = top + (m ? 6 : 10), n = 0, bh = m ? 32 : 58;
+        for (var i = 0; i < cols * 4; i++) {
+          var col = i % cols, tx = k + col * (tw + gap);
+          if (i && !col) { py += step; if (ads && i === cols) { py += m ? 5 : 2; q += ad(k, py, w - 2 * k, bh, 'glasses', { plain: 1, rx: 4 }); py += bh + (m ? 8 : 12); } }
+          q += ads && i === 1 ? tile(tx, py, tw, th, 'key', { head: 'Some doors open late', by: 'Red Key' }) : thumb(tx, py, tw, th, n++);
+        }
+        return '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '">' + q + '</svg>' + r(x, y, w, h, 'none', 3, 'stroke="' + (ads ? '#ff5c9d' : LINE) + '"');
+      }
+      [['4 visits in 5', 'with ads', 1], ['1 visit in 5', 'without our ads', 0]].forEach(function (o, i) {
+        var x = m ? 8 : 16 + i * 312, y = m ? 26 + i * 182 : 52;
+        s += t(x, y - (m ? 8 : 14), o[0], m ? 11 : 17, '#fff', { d: 1, w: 600 }) + t(x + w, y - (m ? 8 : 14), o[1], m ? 7.5 : 11, o[2] ? '#ff8fb8' : CREAM, { a: 'end', w: 600 }) + page(x, y, o[2]);
+      });
+      return s + (m ? '' : t(320, 389, 'The site compares the two groups in its own statistics', 9, MUTE, { a: 'middle' }));
+    },
     dco: function (c) {
       var x = c.m ? 8 : 452, y = c.m ? 158 : 44, w = c.m ? 164 : 172, h = c.m ? 122 : 158, s = watch(c, { side: false }).s + ad(x, y, w, h, 'glasses', { head: 'Berlin, 23:40', sub: 'The bars are full. So are we.', plain: 1 });
       y += h + 14; s += t(x, y, 'Why this one', 7.5, MUTE); var cx = x;
