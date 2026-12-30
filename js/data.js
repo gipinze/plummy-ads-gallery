@@ -762,6 +762,26 @@ window.PLUMMY = {
    "scene": "dealcard"
   },
   {
+   "id": "trialcard",
+   "name": "Honest trial card",
+   "market": "trial offer",
+   "cat": "offers",
+   "status": "built",
+   "pitch": "A service's trial with nothing hidden: what it costs, what comes after it in the same size, how to cancel, and a reminder before it renews.",
+   "points": [
+    "A trial that leaves out the price after it, the payment card or how to cancel is never shown",
+    "The reminder is a calendar file made in the page, and its title names no service",
+    "No countdown, no \"free\" when it costs money; the price always with the day it was read"
+   ],
+   "buyers": [
+    "vod",
+    "dating",
+    "ai"
+   ],
+   "price": "CPA (trial start)",
+   "scene": "trialcard"
+  },
+  {
    "id": "download",
    "name": "Download page card",
    "market": "post-download offer",

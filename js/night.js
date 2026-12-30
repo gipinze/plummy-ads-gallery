@@ -690,6 +690,16 @@
       s += btn(x + 12, cy + 25, w - 24, c.m ? 15 : 17, 'Take a bite', c.m ? 7 : 8) + t(x + w / 2, cy + (c.m ? 52 : 56), 'Ends 31 December', 6.5, MUTE, { a: 'middle' });
       return s + (c.m ? rest(c, 298, 2) : side(254, 3) + rest(c, 314, 2));
     },
+    /* what the trial costs and what comes after it in one size; card and cancel, the two buttons, the day it ends */
+    trialcard: function (c) {
+      var m = c.m, x = m ? 8 : 452, y = m ? 156 : 44, w = m ? 164 : 172, k = 8, px = x + k, q = w - 2 * k, py = y + (m ? 15 : 19), pw = m ? 40 : 46, ph = m ? 53 : 66, tx = px + pw + 8, tw = x + w - k - tx, b = py + ph, f = m ? 8 : 9, bh = m ? 14 : 18;
+      var s = watch(c, { side: false }).s + card(x, y, w, ph + (m ? 91 : 113), 12) + t(px, y + (m ? 10.5 : 13), 'Ad · Night Pass', m ? 5.8 : 7.5, MUTE) + pic(px, py, pw, ph, '', 'moon', 5);
+      s += ft(tx, py + (m ? 9 : 11), 'All films, no ads', m ? 9 : 11, '#fff', tw, { d: 1, w: 600 }) + t(tx, py + (m ? 23 : 28), '7 days for €1.00', f, '#ff8fb8', { w: 600 });
+      s += t(tx, py + (m ? 35 : 43), 'Then €29.95 a', f, '#ff8fb8', { w: 600 }) + t(tx, py + (m ? 45 : 54), 'month, until you', f, '#ff8fb8', { w: 600 }) + t(tx, py + (m ? 55 : 65), 'cancel', f, '#ff8fb8', { w: 600 });
+      s += t(px, b + (m ? 14 : 16), 'A payment card is needed', m ? 6.2 : 7.8, CREAM) + t(px, b + (m ? 23 : 27), 'How to cancel', m ? 6.2 : 7.8, CREAM, { more: 'text-decoration="underline"' }) + t(x + w - k, b + (m ? 23 : 27), 'price read on 22 Dec', m ? 5.8 : 7, MUTE, { a: 'end' });
+      s += btn(px, b + (m ? 29 : 35), q, bh, 'Start the trial', m ? 7 : 8.5) + btn(px, b + (m ? 47 : 58), q, bh, 'Remind me before it renews', m ? 6.8 : 8, true) + t(px, b + (m ? 70 : 87), 'Starting today, it ends on 30 December', m ? 5.8 : 7, MUTE);
+      return s + (m ? rest(c, 312, 2) : side(238, 3) + rest(c, 312, 1));
+    },
     livestrip: function (c) {
       var s = watch(c).s, y = c.m ? 158 : 308, n = c.m ? 3 : 4, w = c.m ? 76 : 98, h = c.m ? 58 : 60, arts = [['curtain', 'livetile'], ['mirror', 'room2'], ['moon', 'room3'], ['glasses', 'room4']], ins = '';
       s += t(c.m ? 8 : 16, y + 5, 'Live now, like this video', c.m ? 8.5 : 11, CREAM, { d: 1, w: 600 }) + (c.m ? t(172, y + 5, 'Ad', 6, MUTE, { a: 'end' }) : t(436, y + 5, 'Ad · Velvet Room', 7, MUTE, { a: 'end' }));
