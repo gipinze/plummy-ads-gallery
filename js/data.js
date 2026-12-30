@@ -609,6 +609,24 @@ window.PLUMMY = {
    "scene": "fullversion"
   },
   {
+   "id": "fullset",
+   "name": "Full set card",
+   "market": "photo set promotion",
+   "cat": "offers",
+   "status": "built",
+   "pitch": "Under a photo gallery: the studio's full set these photos come from, with both numbers, the price and a link.",
+   "points": [
+    "Only for galleries the studio listed itself, never a guess",
+    "Shown only when the studio states that everybody in the set is an adult",
+    "The price always with the day it was read; the gallery's number never leaves the page"
+   ],
+   "buyers": [
+    "vod"
+   ],
+   "price": "CPC, CPA (sale)",
+   "scene": "fullset"
+  },
+  {
    "id": "filmbundle",
    "name": "Film bundle card",
    "market": "film bundle promotion",

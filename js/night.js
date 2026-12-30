@@ -597,6 +597,18 @@
       return s + rest(c, c.m ? 268 : 404, 1);
     },
     /* the site's own download step: its button, its message, then one marked offer */
+    /* a gallery page with 12 photos, and under them the set of 80 they are from */
+    fullset: function (c) {
+      var m = c.m, s = bar(c), cols = m ? 4 : 6, x0 = m ? 8 : 16, W = m ? 164 : 608, gap = m ? 5 : 8, w = (W - (cols - 1) * gap) / cols, h = m ? 46 : 116, y0 = m ? 48 : 62, i;
+      var arts = ['window', 'moon', 'glasses', 'mirror', 'door', 'oil', 'headphones', 'plum', 'moon', 'window', 'mirror', 'glasses'];
+      s += t(x0, y0 - (m ? 9 : 11), 'City lights', m ? 9 : 12, CREAM, { w: 600 }) + t(x0 + W, y0 - (m ? 9 : 11), '12 photos', m ? 6.5 : 8.5, MUTE, { a: 'end' });
+      for (i = 0; i < 12; i++) s += pic(x0 + (i % cols) * (w + gap), y0 + Math.floor(i / cols) * (h + gap), w, h, '', arts[i], 4);
+      var y = y0 + (12 / cols) * (h + gap) + (m ? 6 : 6), x = m ? 8 : 90, q = m ? 164 : 460, k = m ? 104 : 76, pw = m ? 46 : 42, tx = x + pw + (m ? 18 : 22);
+      s += card(x, y, q, k) + pic(x + 9, y + 9, pw, m ? 69 : 58, '', 'window', 5);
+      if (m) s += t(tx, y + 15, 'Ad · Red Key Photos', 5.5, MUTE) + t(tx, y + 28, 'City lights', 10, '#fff', { d: 1, w: 600 }) + t(tx, y + 39, 'You are looking at 12', 6.5, CREAM) + t(tx, y + 48, 'photos of a set of 80.', 6.5, CREAM) + t(tx, y + 61, '€14.90', 7.5, '#fff', { w: 600 }) + t(tx, y + 71, 'price read on 27 Dec', 5.8, MUTE) + btn(tx, y + 80, 88, 15, 'See the full set', 7);
+      else s += t(tx, y + 17, 'Ad · Red Key Photos', 7, MUTE) + t(tx, y + 34, 'City lights', 15, '#fff', { d: 1, w: 600 }) + t(tx, y + 48, 'You are looking at 12 photos of a set of 80.', 8.5, CREAM) + t(tx, y + 64, '€14.90', 9.5, '#fff', { w: 600 }) + t(tx + 40, y + 64, 'price read on 27 Dec', 7.5, MUTE) + btn(x + q - 112, y + k - 28, 100, 19, 'See the full set', 8.5);
+      return s + (m ? rest(c, y + k + 10, 2) : '');
+    },
     download: function (c) {
       var m = c.m, x = m ? 8 : 16, s = bar(c), A = AD.silk, y = m ? 34 : 46, tw = m ? 56 : 104, th = m ? 32 : 58, tx = x + tw + (m ? 8 : 14), pw = m ? 164 : 312, ph = m ? 92 : 176, py = m ? 138 : 168, by = m ? 78 : 118, bw = m ? 92 : 124, bh = m ? 19 : 24;
       s += pic(x, y, tw, th, 'player', 'door', 5) + t(tx, y + (m ? 14 : 26), 'The late checkout', m ? 9.5 : 16, '#fff', { w: 600 }) + t(tx, y + (m ? 25 : 42), '9 min · HD', m ? 6.4 : 9, MUTE);
