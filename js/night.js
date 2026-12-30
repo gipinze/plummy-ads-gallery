@@ -564,6 +564,17 @@
       else s += t(tx, y + 60, 'The last boat of the season, and who took it.', 8, CREAM) + btn(tx, y + 66, 84, 16, 'Add to calendar', 7.5) + btn(tx + 92, y + 66, 78, 16, 'See the trailer', 7.5, true);
       return s + rest(c, m ? 274 : 404, 2);
     },
+    /* four covers of one studio's films, the last with how many more; the count, the titles, one price with its day */
+    filmbundle: function (c) {
+      var m = c.m, x = m ? 8 : 452, y = m ? 156 : 44, w = m ? 164 : 172, k = 8, q = w - 2 * k, px = x + k, py = y + (m ? 15 : 19), gap = 4, cw = (q - 3 * gap) / 4, ch = cw * 1.5, b = py + ch, lx = px + 3 * (cw + gap);
+      var s = watch(c, { side: false }).s + card(x, y, w, ch + (m ? 97 : 122), 12) + t(px, y + (m ? 10.5 : 13), 'Ad · Red Key Films', m ? 5.8 : 7.5, MUTE);
+      ['glasses', 'window', 'moon', 'plum'].forEach(function (a, i) { s += pic(px + i * (cw + gap), py, cw, ch, '', a, 4); });
+      s += r(lx, py, cw, ch, '#12040f', 4, 'fill-opacity=".66"') + t(lx + cw / 2, py + ch / 2 + 4, '+6', 12, '#fff', { a: 'middle', w: 600 });
+      s += ft(px, b + (m ? 14 : 18), 'The Night Collection', m ? 11 : 14, '#fff', q, { d: 1, w: 600 }) + t(px, b + (m ? 25 : 32), '10 films, one payment', m ? 7.5 : 9.5, '#ff8fb8', { w: 600 });
+      s += t(px, b + (m ? 35 : 45), 'The Night Ferry · Room 12 ·', m ? 6.2 : 8, CREAM) + t(px, b + (m ? 43 : 55), 'Late checkout · Red Key · +6', m ? 6.2 : 8, CREAM);
+      s += t(px, b + (m ? 56 : 71), '€24.90', m ? 9 : 11.5, '#fff', { w: 600 }) + t(px + (m ? 33 : 42), b + (m ? 56 : 71), '· price read on 22 Dec', m ? 5.8 : 7.5, MUTE) + btn(px, b + (m ? 61 : 78), q, m ? 14 : 18, 'See the bundle', m ? 7 : 8.5);
+      return s + (m ? rest(c, 316, 2) : side(238, 3) + rest(c, 312, 1));
+    },
     episode: function (c) {
       var m = c.m, w = m ? 150 : 196, x = m ? 15 : 412, y = m ? 62 : 42, k = m ? 7 : 8, pw = w - 2 * k, px = x + k, py = y + (m ? 17 : 19), ph = m ? 228 : 290, cx = px + pw / 2, h = ph + (m ? 47 : 51), f = m ? 6.8 : 10, lh = m ? 9 : 14;
       var s = bar(c) + t(m ? 10 : 24, m ? 42 : 66, 'The night train', m ? 13 : 22, CREAM, { d: 1, w: 600 }) + (m ? '' : t(24, 82, 'Chapter 3', 9, '#ff8fb8'));

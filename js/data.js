@@ -609,6 +609,24 @@ window.PLUMMY = {
    "scene": "fullversion"
   },
   {
+   "id": "filmbundle",
+   "name": "Film bundle card",
+   "market": "film bundle promotion",
+   "cat": "offers",
+   "status": "built",
+   "pitch": "Several films from one studio at one price: up to four covers, the titles, the price and a link to the bundle.",
+   "points": [
+    "Only bundles whose studio states one payment, no subscription, and an all-adult cast",
+    "The price always with the day it was read; no crossed-out price, no \"you save\", no countdown",
+    "Fits the page's category; as a block, or as one tile of the video grid"
+   ],
+   "buyers": [
+    "vod"
+   ],
+   "price": "CPC, CPA (sale)",
+   "scene": "filmbundle"
+  },
+  {
    "id": "episode",
    "name": "Episode card",
    "market": "vertical series promotion",
