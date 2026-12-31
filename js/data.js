@@ -1211,6 +1211,24 @@ window.PLUMMY = {
    "scene": "gamedemo"
   },
   {
+   "id": "gamesrow",
+   "name": "Games row",
+   "market": "game ads",
+   "cat": "interactive",
+   "status": "built",
+   "pitch": "Three or four partner games side by side, each with where it runs and \"Free, with purchases\" or its price.",
+   "points": [
+    "Only games that run on the visitor's device; on a computer, an Android game can come with a code for the phone",
+    "Always says when a game sells things inside, and the day a price was read",
+    "Only games whose maker states that every character is clearly an adult; no betting and no prizes"
+   ],
+   "buyers": [
+    "games"
+   ],
+   "price": "CPC, CPA (install)",
+   "scene": "gamesrow"
+  },
+  {
    "id": "voicesample",
    "name": "Voice sample",
    "market": "audio sample card",

@@ -651,6 +651,23 @@
       return s + rows(c, { y: ay + ah + (m ? 10 : 16), tile: function (i, tx, ty, tw, th) { return i === (m ? 1 : 2) && tile(tx, ty, tw, th, 'key', { head: 'Some doors open late', by: by }); } });
     },
     /* desktop: the demo being played, a sliding picture puzzle. Phone: the card before the tap */
+    /* four games between two rows of the site's videos; on a phone the row scrolls sideways */
+    gamesrow: function (c) {
+      var m = c.m, s = bar(c), x = m ? 8 : 16, W = m ? 164 : 608, y = m ? 104 : 158, h = m ? 142 : 164, w = m ? 70 : 141, gap = m ? 5 : 8, ph = m ? 50 : 70, i;
+      var list = [['key', 'The seven keys', 'In the browser · Android', 'Free, with purchases', 'Night Latch Games'], ['moon', 'Moon harbour', 'In the browser', 'Free', 'Lantern Play'], ['oil', 'Candle maze', 'Windows', '€9.99', 'Night Latch Games'], ['window', 'Lights out', 'In the browser · Windows', '€4.99, with purchases', 'Quiet Pixel']];
+      if (m) list.splice(2, 1); // a Windows game is not shown on a phone
+      if (m) { for (i = 0; i < 4; i++) s += thumb(8 + (i % 2) * 86, i < 2 ? 34 : y + h + 12, 78, 44, i); s += rest(c, y + h + 78, 4); }
+      else for (i = 0; i < 12; i++) s += thumb(16 + (i % 4) * 155, i < 4 ? 46 : y + h + 14 + (Math.floor(i / 4) - 1) * 106, 143, 80, i);
+      s += card(x, y, W, h) + t(x + 10, y + (m ? 15 : 19), 'Games', m ? 10 : 14, '#fff', { d: 1, w: 600 }) + t(x + W - 10, y + (m ? 14 : 18), 'Ad', m ? 6 : 7.5, MUTE, { a: 'end' });
+      var id = P + 'gr', row = '';
+      list.forEach(function (o, k) {
+        var X = x + 10 + k * (w + gap), Y = y + (m ? 22 : 28), T = Y + ph, q = w - 12;
+        if (X > x + W) return;
+        row += r(X, Y, w, m ? 98 : 122, '#2b122b', 6, 'stroke="#4a2145"') + pic(X + 1, Y + 1, w - 2, ph, '', o[0], 5) + ft(X + 6, T + (m ? 11 : 14), o[1], m ? 7.5 : 10, '#fff', q, { w: 600 }) + ft(X + 6, T + (m ? 20 : 25), o[2], m ? 5.6 : 7.4, MUTE, q) + ft(X + 6, T + (m ? 31 : 36.5), o[3], m ? 6.6 : 8.4, '#ff8fb8', q, { w: 600 }) + ft(X + 6, T + (m ? 41 : 47), o[4], m ? 5.6 : 7, MUTE, q);
+      });
+      s += '<clipPath id="' + id + '">' + r(x + 1, y + 1, W - 2, h - 2, '#000', 9) + '</clipPath><g clip-path="url(#' + id + ')">' + row + '</g>';
+      return s + (m ? t(x + 10, y + 134, 'Prices from the shops, read on 28 Dec', 5.5, MUTE) : t(x + 10, y + 159, 'Prices from the shops, read on 28 Dec', 6.8, MUTE));
+    },
     gamedemo: function (c) {
       var m = c.m, x = m ? 8 : 16, y = m ? 34 : 46, w = m ? 164 : 420, h = m ? 177 : 300, fx = x + (m ? 6 : 10), fy = y + (m ? 17 : 22), fw = w - (m ? 12 : 20), fh = m ? 100 : 208, ty = fy + fh;
       var s = bar(c) + card(x, y, w, h) + t(fx, fy - (m ? 5.5 : 7.5), 'Ad · Night Latch Games', m ? 6 : 8, MUTE);
