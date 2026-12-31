@@ -910,6 +910,20 @@
       }
       return s + (c.m ? t(x + 10, gy + 187, 'Prices from the shop, read on 22 Dec', 5.5, MUTE) + btn(x + 10, gy + 193, 58, 14, 'Start again', 6.5, 1) : t(x + 10, gy + 194, 'Prices from the shop, read on 22 Dec', 7, MUTE) + btn(x + w - 82, gy + 182, 72, 17, 'Start again', 8, 1));
     },
+    /* the answer to "What matters to you?": three services that state it, each with its own facts */
+    servicefinder: function (c) {
+      var m = c.m, gy = m ? 66 : 92, gh = m ? 236 : 204, a = article(c, { title: 'Meeting people online', by: 'Guides, 30 December', gap: [gy - 4, gh + 8] }), x = a.x, w = a.w, s = a.s + card(x, gy, w, gh), tw = (w - 36) / 3;
+      var list = [['glasses', ['Free to send messages', 'Members checked by ID', 'No app needed']], ['moon', ['Free to send messages', 'No app needed', 'Cancel online any time']], ['velvet', ['Free to send messages', 'No card to sign up', 'Neutral name on the bill']]];
+      function fact(X, Y, words, size) { return p('M' + X + ' ' + (Y - size * 0.35) + 'l' + size * 0.25 + ' ' + size * 0.28 + 'l' + size * 0.45 + '-' + size * 0.6, 'none', 'stroke="#ff8fb8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"') + t(X + size * 1.15, Y, words, size, CREAM); }
+      s += t(x + 10, gy + 13, 'Advertisement', m ? 5.5 : 7, MUTE) + t(x + 10, gy + (m ? 27 : 31), 'Find a site that fits', m ? 12 : 16, '#fff', { d: 1, w: 600 }) + t(x + 10, gy + (m ? 39 : 46), 'Free to send messages', m ? 7.5 : 9.5, '#ff8fb8', { w: 600 });
+      list.forEach(function (o, i) {
+        var A = AD[o[0]], X = m ? x + 8 : x + 10 + i * (tw + 8), Y = m ? gy + 46 + i * 53 : gy + 54, q = m ? 24 : 28, W = m ? w - 16 : tw, H = m ? 49 : 122, fx = m ? X + q + 11 : X + 8;
+        s += r(X, Y, W, H, '#2b122b', 6, 'stroke="#4a2145"') + pic(X + (m ? 5 : 8), Y + (m ? 5 : 8), q, q, A.slot, A.art, 5) + (m ? t(fx, Y + 12, A.brand, 8, '#fff', { w: 600 }) : ft(X + q + 14, Y + 25, A.brand, 10, '#fff', W - q - 20, { w: 600 }));
+        o[1].forEach(function (words, k) { s += fact(fx, m ? Y + 22 + k * 9 : Y + 52 + k * 13, words, m ? 6.2 : 7.6); });
+        s += m ? t(X + W - 6, Y + 12, 'See the site', 5.6, '#ff8fb8', { a: 'end', w: 600 }) : btn(X + 8, Y + H - 26, W - 16, 17, 'See the site', 8);
+      });
+      return s + (m ? t(x + 10, gy + 213, 'Facts from the partners, as of 27 Dec', 5.5, MUTE) + btn(x + 10, gy + 218, 58, 13, 'Start again', 6.5, 1) : t(x + 10, gy + 193, 'Facts from the partners, as of 27 Dec', 7, MUTE) + btn(x + w - 82, gy + 181, 72, 17, 'Start again', 8, 1));
+    },
     carousel: function (c) {
       var gy = c.m ? 112 : 142, gh = c.m ? 134 : 146, a = article(c, { title: 'A slow evening, step by step', by: 'Guides, 22 December', gap: [gy, gh] }), x = a.x, w = a.w, s = a.s + card(x, gy, w, gh), i;
       s += t(x + 10, gy + 16, 'Silk &amp; Candle', c.m ? 9 : 11, '#fff', { d: 1, w: 600 }) + t(x + w - 10, gy + 15, 'Ad', c.m ? 6 : 7, MUTE, { a: 'end' });

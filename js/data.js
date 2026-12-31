@@ -1516,6 +1516,27 @@ window.PLUMMY = {
    "scene": "compare"
   },
   {
+   "id": "servicefinder",
+   "name": "Service finder",
+   "market": "service guide",
+   "cat": "shop",
+   "status": "built",
+   "pitch": "Two quick questions about the service, such as \"Free to send messages\" or \"No app needed\", then up to three sites that state it.",
+   "points": [
+    "Questions about the service only, never about the visitor",
+    "The answers never leave the page",
+    "Facts from the partners with their date; no ratings, never \"best\""
+   ],
+   "buyers": [
+    "dating",
+    "ai",
+    "cam",
+    "aff"
+   ],
+   "price": "CPA (sign-up), CPC",
+   "scene": "servicefinder"
+  },
+  {
    "id": "chapter",
    "name": "Chapter sponsor",
    "market": "story sponsorship",
