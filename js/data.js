@@ -682,6 +682,24 @@ window.PLUMMY = {
    "scene": "premiere"
   },
   {
+   "id": "freefilm",
+   "name": "Free film card",
+   "market": "free film promotion",
+   "cat": "offers",
+   "status": "built",
+   "pitch": "One full film a studio gives away until a day: \"Free to watch until 31 January\", its length, \"No payment card needed\".",
+   "points": [
+    "Shown only when the studio states that the film is free, that no payment card is needed, and its last free day",
+    "Says so when the studio asks for an e-mail address",
+    "Gone once the last day is over, even on an open page; no countdown"
+   ],
+   "buyers": [
+    "vod"
+   ],
+   "price": "Flat fee per film, CPC",
+   "scene": "freefilm"
+  },
+  {
    "id": "nearby",
    "name": "Honest nearby card",
    "market": "dating offer",

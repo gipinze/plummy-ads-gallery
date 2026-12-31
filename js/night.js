@@ -564,6 +564,16 @@
       else s += t(tx, y + 60, 'The last boat of the season, and who took it.', 8, CREAM) + btn(tx, y + 66, 84, 16, 'Add to calendar', 7.5) + btn(tx + 92, y + 66, 78, 16, 'See the trailer', 7.5, true);
       return s + rest(c, m ? 274 : 404, 2);
     },
+    /* desktop: on a category page, above the videos. Phone: under a video */
+    freefilm: function (c) {
+      var m = c.m, x = m ? 8 : 16, y = m ? 156 : 68, w = m ? 164 : 420, h = m ? 110 : 112, pw = m ? 54 : 64, ph = m ? 81 : 96, tx = x + pw + (m ? 17 : 24), end = x + w - (m ? 8 : 14), q = end - tx;
+      var s = (m ? watch(c, { name: 'The late checkout', time: '8:05' }).s : bar(c) + pills(c)) + card(x, y, w, h) + pic(x + 8, y + (m ? 14 : 8), pw, ph, '', 'window', 5);
+      s += t(tx, y + (m ? 17 : 18), 'Ad · Red Key Films', m ? 5.5 : 7.5, MUTE) + ft(tx, y + (m ? 29 : 33), 'Free to watch until 31 January', m ? 6.8 : 10, '#ff8fb8', q, { w: 600 }) + ft(tx, y + (m ? 43 : 52), 'Room for the night', m ? 11 : 16, '#fff', q, { d: 1, w: 600 });
+      if (m) s += t(tx, y + 54, '95 min', 6.2, CREAM) + t(tx, y + 62.5, 'No payment card needed', 6.2, CREAM) + t(tx, y + 71, 'E-mail address needed', 6.2, CREAM);
+      else s += t(tx, y + 67, '95 min · No payment card needed · E-mail address needed', 8, CREAM) + t(tx, y + 79, 'Two guests, one key, and a clerk who saw nothing.', 8, MUTE);
+      s += btn(tx, y + (m ? 80 : 87), m ? q : 134, 18, 'Watch it at Red Key Films', m ? 6 : 8.5);
+      return s + (m ? rest(c, 280, 2) : rows(c, { y: 196 }));
+    },
     /* four covers of one studio's films, the last with how many more; the count, the titles, one price with its day */
     filmbundle: function (c) {
       var m = c.m, x = m ? 8 : 452, y = m ? 156 : 44, w = m ? 164 : 172, k = 8, q = w - 2 * k, px = x + k, py = y + (m ? 15 : 19), gap = 4, cw = (q - 3 * gap) / 4, ch = cw * 1.5, b = py + ch, lx = px + 3 * (cw + gap);
