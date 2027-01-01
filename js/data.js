@@ -220,12 +220,12 @@ window.PLUMMY = {
    "name": "Outstream trailer",
    "market": "in-article video",
    "cat": "player",
-   "status": "adapt",
+   "status": "built",
    "pitch": "A muted trailer that plays when it scrolls into view in a review, blog or forum post.",
    "points": [
     "Content sites: reviews, guides, forums",
-    "Plays only while on screen",
-    "Collapses when no ad comes back"
+    "Plays only while on screen, sound only by a tap",
+    "No ad: the place goes to another adult ad or stays closed"
    ],
    "buyers": [
     "vod",
