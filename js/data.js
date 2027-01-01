@@ -202,18 +202,19 @@ window.PLUMMY = {
    "name": "Floating trailer",
    "market": "sticky video player",
    "cat": "player",
-   "status": "adapt",
-   "pitch": "A studio trailer in a small player that follows the visitor down a category or blog page. Muted until tapped.",
+   "status": "built",
+   "pitch": "A studio trailer in a small corner player that stays with the visitor down a category or blog page. Muted until tapped.",
    "points": [
-    "On text and grid pages, never on a watch page",
-    "Close button at once",
-    "Demand: the studio's VAST tag, not Google"
+    "Never on a page with the site's own player",
+    "Close button at once; gone when the trailer ends, once per visit",
+    "Off on phones unless the site asks: a video that stays on a small screen breaks the Better Ads Standards"
    ],
    "buyers": [
     "vod"
    ],
    "price": "CPM, CPV",
-   "scene": "floating"
+   "scene": "floating",
+   "noPhone": "Off on phones, to keep to the Better Ads Standards."
   },
   {
    "id": "outstream",

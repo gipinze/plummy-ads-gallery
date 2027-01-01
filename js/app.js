@@ -105,7 +105,7 @@
     var d = SCENE(f.scene, 'd'), m = SCENE(f.scene, 'm');
     if (d) shots.appendChild(el('figure', { class: 'detail__shot detail__shot--d', style: 'margin:0' }, [el('div', { html: d }), el('figcaption', { text: 'Desktop' })]));
     shots.appendChild(m ? el('figure', { class: 'detail__shot detail__shot--m', style: 'margin:0' + (d ? '' : ';max-width:220px;margin-inline:auto') }, [el('div', { html: m }), el('figcaption', { text: 'Phone' })])
-      : el('p', { class: 'detail__shot detail__shot--m', style: 'color:var(--ink-muted);font-size:14px', text: 'Desktop only: phones have no room for it.' }));
+      : el('p', { class: 'detail__shot detail__shot--m', style: 'color:var(--ink-muted);font-size:14px', text: f.noPhone || 'Desktop only: phones have no room for it.' }));
     var chips = $('d-chips'); chips.textContent = '';
     chips.appendChild(statusChip(f)); chips.appendChild(el('span', { class: 'chip chip--line', text: catName[f.cat] }));
     $('d-title').textContent = f.name;

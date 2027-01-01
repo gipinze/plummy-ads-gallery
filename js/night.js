@@ -437,8 +437,9 @@
       return s + t(R.x + R.w / 2, R.y + R.h - 20, 'Swipe for the next clip', 6.5, CREAM, { a: 'middle' }) + r(R.x + 10, R.y + R.h - 11, R.w - 20, 2.5, '#fff', 1, 'fill-opacity=".3"') + r(R.x + 10, R.y + R.h - 11, (R.w - 20) * 0.35, 2.5, '#9bdb4d', 1);
     },
     floating: function (c) {
+      if (c.m) return ''; // off on phones
       var s = article(c, { title: 'Five films for a late night', by: 'Reviews, 22 December' }).s;
-      return s + (c.m ? ad(66, 290, 106, 66, 'key', { close: true }) : ad(440, 272, 188, 114, 'key', { close: true }));
+      return s + ad(440, 272, 188, 114, 'key', { close: true });
     },
     outstream: function (c) {
       var gy = c.m ? 112 : 142, gh = c.m ? 96 : 214, a = article(c, { title: 'Some doors open late: our review', by: 'Reviews, 22 December', gap: [gy, gh] }), x = a.x, w = a.w;

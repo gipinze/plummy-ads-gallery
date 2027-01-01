@@ -240,8 +240,8 @@
       return s + hl(P.x, P.y, P.w, P.h, 3);
     },
     floating: function (c) {
+      if (c.m) return ''; // off on phones
       var a = article(c), s = a.s;
-      if (c.m) return s + ad(70, 270, 104, 60, { video: true, close: true, lines: 0 });
       return s + ad(452, 290, 172, 98, { video: true, close: true, cta: 'Trailer' });
     },
     outstream: function (c) {
