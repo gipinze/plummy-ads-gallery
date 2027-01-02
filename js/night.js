@@ -1,5 +1,5 @@
 /* The night look: finished-looking pictures (dark page, neon, velvet, silk; invented brands) for every format, in place of the wireframes of
-   scenes.js. No people are drawn. Each ad has a picture slot (pictures.js, tools/pictures.mjs): with a file there, it replaces the drawn art.
+   scenes.js. No people are drawn. Each ad has a picture slot (pictures.js): with a file there, it replaces the drawn art.
    Always dark, in both themes. A format without a night picture keeps its wireframe. */
 (function () {
   'use strict';

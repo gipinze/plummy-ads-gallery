@@ -28,7 +28,7 @@
   $('hero-desk').innerHTML = SCENE('livetile', 'd');
   $('hero-phone').innerHTML = SCENE('reel', 'm');
   var count = function (s) { return D.formats.filter(function (f) { return f.status === s; }).length; };
-  [[D.formats.length, 'formats in the gallery'], [count('built') + count('designed'), 'made for adult sites (built or designed)'], [count('adapt'), 'existing formats, adapted'], [count('idea'), 'new ideas from the analysis']].forEach(function (x) {
+  [[D.formats.length, 'formats in the gallery'], [count('built') + count('designed'), 'made for adult sites (built or designed)'], [count('adapt'), 'existing formats, adapted'], [count('idea'), 'new idea' + (count('idea') === 1 ? '' : 's') + ' from the analysis']].forEach(function (x) {
     $('counts').appendChild(el('li', {}, [el('div', { class: 'strip__num', text: String(x[0]) }), el('div', { class: 'strip__label', text: x[1] })]));
   });
 
@@ -66,22 +66,28 @@
     return el('button', { class: 'pill', type: 'button', 'aria-pressed': String(pressed), onclick: onclick }, [
       dot ? el('span', { class: 'pill__dot dot-' + dot, 'aria-hidden': 'true' }) : null, label, n != null ? el('span', { class: 'pill__count', text: String(n) }) : null]);
   }
-  function renderPills() {
-    var fc = $('f-cat'), fs = $('f-status');
-    fc.textContent = ''; fs.textContent = '';
-    fc.appendChild(pill('All', state.cat === 'all', main.length, function () { state.cat = 'all'; render(); }));
-    D.categories.forEach(function (c) {
-      var n = main.filter(function (f) { return f.cat === c.id; }).length;
-      fc.appendChild(pill(c.title, state.cat === c.id, n, function () { state.cat = c.id; render(); }));
-    });
-    fs.appendChild(pill('All', state.st === 'all', null, function () { state.st = 'all'; render(); }));
+  /* built once, then only their pressed state changes: a rebuilt button would lose the keyboard focus */
+  var pills = [];
+  function addPill(box, key, id, label, n, dot) {
+    var b = pill(label, state[key] === id, n, function () { state[key] = id; render(); }, dot);
+    pills.push({ b: b, key: key, id: id });
+    box.appendChild(b);
+    return b;
+  }
+  function buildPills() {
+    var count = function (key, id) { return main.filter(function (f) { return f[key] === id; }).length; };
+    addPill($('f-cat'), 'cat', 'all', 'All', main.length);
+    D.categories.forEach(function (c) { addPill($('f-cat'), 'cat', c.id, c.title, count('cat', c.id)); });
+    addPill($('f-status'), 'st', 'all', 'All', null);
     D.statuses.filter(function (s) { return s.id !== 'idea'; }).forEach(function (s) {
-      var n = main.filter(function (f) { return f.status === s.id; }).length;
-      if (!n) return;
-      var b = pill(s.title, state.st === s.id, n, function () { state.st = s.id; render(); }, s.id);
-      b.title = s.hint; fs.appendChild(b);
+      var n = count('status', s.id);
+      if (n) addPill($('f-status'), 'st', s.id, s.title, n, s.id).title = s.hint;
     });
   }
+  function renderPills() {
+    pills.forEach(function (p) { p.b.setAttribute('aria-pressed', String(state[p.key] === p.id)); });
+  }
+  buildPills();
   $('q').addEventListener('input', function (e) { state.q = e.target.value.trim().toLowerCase(); render(); });
   render();
   ideas.forEach(function (f) { $('ideas-grid').appendChild(card(f, ideas)); });

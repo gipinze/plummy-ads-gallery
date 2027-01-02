@@ -1,4 +1,4 @@
-/* Written by tools/pictures.mjs from gallery/img/slots. Do not edit by hand. A slot with no picture shows the drawn art of night.js. */
+/* The picture of each advertiser and page. A slot with no picture shows the drawn art of night.js. */
 window.PLUMMY_PICTURES = {
   "chapter": "img/slots/chapter.jpg",
   "dating": "img/slots/dating.jpg",
