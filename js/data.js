@@ -646,6 +646,24 @@ window.PLUMMY = {
    "scene": "filmbundle"
   },
   {
+   "id": "lookaround",
+   "name": "Look-around preview",
+   "market": "VR film promotion",
+   "cat": "offers",
+   "status": "built",
+   "pitch": "For VR films: a still picture the visitor drags to the side to look around the scene, with the headsets, the length, the price and a link to the film.",
+   "points": [
+    "One wide picture, never a video; it loads only when the visitor starts to look around",
+    "Dragging goes sideways only, so the page still scrolls; arrows and keys work too; the phone's motion sensors are never asked for",
+    "Only films whose studio states an all-adult cast; the price always with the day it was read"
+   ],
+   "buyers": [
+    "vod"
+   ],
+   "price": "CPC, CPA (sale)",
+   "scene": "lookaround"
+  },
+  {
    "id": "episode",
    "name": "Episode card",
    "market": "vertical series promotion",

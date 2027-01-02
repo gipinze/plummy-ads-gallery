@@ -586,6 +586,15 @@
       s += t(px, b + (m ? 56 : 71), '€24.90', m ? 9 : 11.5, '#fff', { w: 600 }) + t(px + (m ? 33 : 42), b + (m ? 56 : 71), '· price read on 22 Dec', m ? 5.8 : 7.5, MUTE) + btn(px, b + (m ? 61 : 78), q, m ? 14 : 18, 'See the bundle', m ? 7 : 8.5);
       return s + (m ? rest(c, 316, 2) : side(238, 3) + rest(c, 312, 1));
     },
+    lookaround: function (c) {
+      var m = c.m, x = m ? 8 : 452, y = m ? 156 : 44, w = m ? 164 : 172, k = 8, q = w - 2 * k, px = x + k, py = y + (m ? 15 : 19), ph = q * 9 / 16, b = py + ph, cy = py + ph / 2;
+      var s = watch(c, { side: false }).s + card(x, y, w, ph + (m ? 87 : 108), 12) + t(px, y + (m ? 10.5 : 13), 'Ad · Glass House VR', m ? 5.8 : 7.5, MUTE) + pic(px, py, q, ph, 'photo', 'window', 7);
+      [[px + 13, 1], [px + q - 13, -1]].forEach(function (a) { s += c_(a[0], cy, 9, '#12040f', 'fill-opacity=".72"') + p('M' + (a[0] + 2 * a[1]) + ' ' + (cy - 4) + 'l' + -4 * a[1] + ' 4 ' + 4 * a[1] + ' 4', 'none', 'stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"'); });
+      s += r(px + q / 2 - 42, b - 19, 84, 14, '#12040f', 7, 'fill-opacity=".8"') + t(px + q / 2, b - 9.5, 'Drag to look around', 7, '#fff', { a: 'middle', w: 600 });
+      s += ft(px, b + (m ? 14 : 18), 'The glass house', m ? 11 : 14, '#fff', q, { d: 1, w: 600 }) + t(px, b + (m ? 25 : 32), 'VR film · 52 min', m ? 7.5 : 9.5, '#ff8fb8', { w: 600 }) + t(px, b + (m ? 35 : 44), 'Plays on Orbit One, Visor 2', m ? 6.2 : 7.8, CREAM);
+      s += t(px, b + (m ? 47 : 59), '€19.90', m ? 9 : 11.5, '#fff', { w: 600 }) + t(px + (m ? 33 : 42), b + (m ? 47 : 59), '· price read on 2 Jan', m ? 5.8 : 7.5, MUTE) + btn(px, b + (m ? 52 : 66), q, m ? 14 : 18, 'See the film', m ? 7 : 8.5);
+      return s + (m ? rest(c, 342, 2) : side(256, 3) + rest(c, 312, 1));
+    },
     episode: function (c) {
       var m = c.m, w = m ? 150 : 196, x = m ? 15 : 412, y = m ? 62 : 42, k = m ? 7 : 8, pw = w - 2 * k, px = x + k, py = y + (m ? 17 : 19), ph = m ? 228 : 290, cx = px + pw / 2, h = ph + (m ? 47 : 51), f = m ? 6.8 : 10, lh = m ? 9 : 14;
       var s = bar(c) + t(m ? 10 : 24, m ? 42 : 66, 'The night train', m ? 13 : 22, CREAM, { d: 1, w: 600 }) + (m ? '' : t(24, 82, 'Chapter 3', 9, '#ff8fb8'));
